@@ -35,110 +35,50 @@
   function showView(name) {
     $$(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + name));
     $$(".tab").forEach(t => t.classList.toggle("active", t.dataset.view === name));
-    if (name === "map") setTimeout(() => map.invalidateSize(), 50);
     if (name === "record") renderRecord();
   }
   $$(".tab").forEach(t => t.addEventListener("click", () => showView(t.dataset.view)));
 
-  // ---------- 地図 ----------
-  const map = L.map("map", { zoomControl: false, attributionControl: true }).setView([35.7170, 139.7710], 17);
-  L.control.zoom({ position: "topleft" }).addTo(map);
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-  }).addTo(map);
+  // ---------- エリア（東園／西園 → エリア → 動物） ----------
+  let curArea = "東園", curZone = null;
+  try { curArea = localStorage.getItem(KEY + ".area") || "東園"; } catch (e) {}
+  const zonesOf = area => window.ROUTE.map(id => ZONE[id]).filter(z => z.area === area && !z.isWaypoint);
+  const animalsOf = zid => ANIMALS.filter(a => a.zone === zid);
+  const NUM = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮";
 
-  const zoneMarkers = {};
-  function zoneIcon(z) {
-    const list = ANIMALS.filter(a => a.zone === z.id);
-    const seen = list.filter(a => isSeen(a.id)).length;
-    const done = list.length && seen === list.length;
-    const emoji = z.isWaypoint ? "🌉" : (list[0] ? list[0].emoji : "📍");
-    const count = z.isWaypoint ? "" : `<small>${seen}/${list.length}</small>`;
-    return L.divIcon({
-      className: "", iconSize: [0, 0],
-      html: `<div class="zone-pin ${done ? "done" : ""}" style="--c:${AREA_COLOR[z.area]};transform:translate(-50%,-70%)">
-               <div class="bubble">${done ? "✅" : emoji}${count}</div><div class="label">${esc(z.name.replace(/（.*）/, ""))}</div></div>`
-    });
+  function renderArea() {
+    $$("#areaSeg button").forEach(b => b.classList.toggle("active", b.dataset.area === curArea));
+    $("#zoneList").innerHTML = zonesOf(curArea).map((z, i) => {
+      const list = animalsOf(z.id), n = list.filter(a => isSeen(a.id)).length, done = n === list.length;
+      return `<li class="zone-card ${done ? "done" : ""}" data-zone="${z.id}" style="--c:${AREA_COLOR[z.area]}">
+        <div class="zc-num">${NUM[i] || i + 1}</div>
+        <div class="zc-main">
+          <div class="zc-name">${esc(z.name)}</div>
+          <div class="zc-emojis">${list.slice(0, 8).map(a => isSeen(a.id) ? "✅" : a.emoji).join("")}</div>
+          <div class="track"><div class="fill" style="width:${n / list.length * 100}%"></div></div>
+        </div>
+        <div class="zc-count">${done ? "🎉" : ""}${n}/${list.length}</div>
+      </li>`;
+    }).join("") + `<li class="zone-hint">${curArea === "東園" ? "西園へは「いそっぷ橋」を渡って行けます 🌉" : "東園へは「いそっぷ橋」を渡って戻れます 🌉"}</li>`;
+    if (curZone) renderZone();
   }
-  function zonePopup(z) {
-    const list = ANIMALS.filter(a => a.zone === z.id);
-    if (!list.length) return `<div class="popup-title">${esc(z.name)}</div><div>東園と西園をつなぐ橋です。</div>`;
-    return `<div class="popup-title">${esc(z.area)}｜${esc(z.name)}</div><ul class="popup-list">` +
-      list.map(a => `<li data-id="${a.id}" class="${isSeen(a.id) ? "seen" : ""}">${isSeen(a.id) ? "✅" : a.emoji} ${esc(a.name)}</li>`).join("") + "</ul>";
+  function renderZone() {
+    const z = ZONE[curZone], list = animalsOf(z.id), n = list.filter(a => isSeen(a.id)).length;
+    $("#zoneTitle").innerHTML = `<span class="area-tag ${z.area}">${z.area}</span>${esc(z.name)}`;
+    $("#zoneProgress").textContent = `見た ${n} / ${list.length}`;
+    $("#zoneAnimals").innerHTML = list.map(itemHTML).join("");
   }
-  map.fitBounds(ZONES.map(z => [z.lat, z.lng]), { padding: [24, 24] });
-  ZONES.forEach(z => {
-    const m = L.marker([z.lat, z.lng], { icon: zoneIcon(z) }).addTo(map);
-    m.bindPopup(() => zonePopup(z), { maxWidth: 260 });
-    zoneMarkers[z.id] = m;
-  });
-  map.on("popupopen", e => {
-    e.popup.getElement().querySelectorAll("li[data-id]").forEach(li => li.addEventListener("click", () => openDetail(li.dataset.id)));
-  });
-  const refreshMap = () => ZONES.forEach(z => zoneMarkers[z.id].setIcon(zoneIcon(z)));
-
-  // おすすめ順路
-  let routeLine = null;
-  $("#btnRoute").addEventListener("click", e => {
-    if (routeLine) { map.removeLayer(routeLine); routeLine = null; e.currentTarget.classList.remove("on"); return; }
-    const pts = window.ROUTE.map(id => [ZONE[id].lat, ZONE[id].lng]);
-    routeLine = L.polyline(pts, { color: "#2f7d4f", weight: 5, opacity: .75, dashArray: "8 8" }).addTo(map);
-    map.fitBounds(routeLine.getBounds(), { padding: [30, 30] });
-    e.currentTarget.classList.add("on");
-    toast("🧭 表門 → 東園 → いそっぷ橋 → 西園 の順路です");
-  });
-
-  // ---------- 現在地 ----------
-  let me = null, meMarker = null, meCircle = null, watchId = null, firstFix = true;
-  function startLocate() {
-    if (!("geolocation" in navigator)) { toast("この端末では位置情報が使えません"); return; }
-    if (watchId !== null) { // もう一度押したら現在地へ移動
-      if (me) map.setView([me.lat, me.lng], 18);
-      return;
-    }
-    status("📍 現在地を取得中…");
-    watchId = navigator.geolocation.watchPosition(p => {
-      me = { lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy };
-      if (!meMarker) {
-        meMarker = L.marker([me.lat, me.lng], { icon: L.divIcon({ className: "", html: '<div class="me-dot"></div>', iconSize: [18, 18], iconAnchor: [9, 9] }), zIndexOffset: 1000 }).addTo(map);
-        meCircle = L.circle([me.lat, me.lng], { radius: me.acc, color: "#1a73e8", weight: 1, fillOpacity: .08 }).addTo(map);
-      } else { meMarker.setLatLng([me.lat, me.lng]); meCircle.setLatLng([me.lat, me.lng]).setRadius(me.acc); }
-      $("#btnLocate").classList.add("on");
-      if (firstFix) { firstFix = false; map.setView([me.lat, me.lng], 18); }
-      const near = nearestZone();
-      status(near ? `📍 現在地に一番近いのは「${near.z.name}」（約${Math.round(near.d)}m）` : "📍 現在地を表示中");
-      if ($("#sortNear").checked) renderList();
-    }, err => {
-      watchId = null;
-      status(err.code === 1 ? "位置情報の利用が許可されていません。ブラウザの設定から許可してください。" : "現在地を取得できませんでした。", 5000);
-    }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 });
+  function openZone(id) {
+    curZone = id; renderZone();
+    $("#zonePane").hidden = true; $("#zoneDetail").hidden = false; $("#view-area").scrollTop = 0;
   }
-  let statusTimer;
-  function status(msg, hideAfter) {
-    const el = $("#locStatus"); el.textContent = msg; el.hidden = false;
-    clearTimeout(statusTimer); if (hideAfter) statusTimer = setTimeout(() => (el.hidden = true), hideAfter);
-  }
-  function dist(a, b) {
-    const R = 6371000, r = Math.PI / 180;
-    const dLat = (b.lat - a.lat) * r, dLng = (b.lng - a.lng) * r;
-    const x = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLng / 2) ** 2;
-    return 2 * R * Math.asin(Math.sqrt(x));
-  }
-  function nearestZone() {
-    if (!me) return null;
-    let best = null;
-    ZONES.filter(z => !z.isWaypoint).forEach(z => { const d = dist(me, z); if (!best || d < best.d) best = { z, d }; });
-    return best;
-  }
-  $("#btnLocate").addEventListener("click", startLocate);
-
-  // 近くの動物
-  $("#btnNearby").addEventListener("click", () => {
-    if (!me) { startLocate(); toast("現在地を取得したらもう一度押してください"); return; }
-    const near = nearestZone();
-    zoneMarkers[near.z.id].openPopup();
-    map.setView([near.z.lat, near.z.lng], 18);
-  });
+  function closeZone() { curZone = null; $("#zoneDetail").hidden = true; $("#zonePane").hidden = false; }
+  $$("#areaSeg button").forEach(b => b.addEventListener("click", () => {
+    curArea = b.dataset.area; try { localStorage.setItem(KEY + ".area", curArea); } catch (e) {}
+    closeZone(); renderArea();
+  }));
+  $("#zoneList").addEventListener("click", e => { const li = e.target.closest("[data-zone]"); if (li) openZone(li.dataset.zone); });
+  $("#btnBack").addEventListener("click", closeZone);
 
   // ---------- 図鑑一覧 ----------
   const filter = { q: "", area: "", state: "", cat: "" };
@@ -152,7 +92,6 @@
   }
   bindChips("#areaChips", "area"); bindChips("#stateChips", "state"); bindChips("#catChips", "cat");
   $("#search").addEventListener("input", e => { filter.q = e.target.value.trim(); renderList(); });
-  $("#sortNear").addEventListener("change", e => { if (e.target.checked && !me) startLocate(); renderList(); });
 
   const kata = s => s.replace(/[ぁ-ゖ]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x60));
   function renderList() {
@@ -167,10 +106,10 @@
       if (q && !kata((a.name + a.en + z.name).toLowerCase()).includes(q)) return false;
       return true;
     });
-    if ($("#sortNear").checked && me) list.sort((a, b) => dist(me, ZONE[a.zone]) - dist(me, ZONE[b.zone]));
-    $("#animalList").innerHTML = list.length ? list.map(a => {
-      const z = ZONE[a.zone];
-      const d = ($("#sortNear").checked && me) ? ` ・約${Math.round(dist(me, z))}m` : "";
+    $("#animalList").innerHTML = list.length ? list.map(itemHTML).join("") : `<li class="empty">該当する動物がいません</li>`;
+  }
+  function itemHTML(a) {
+      const z = ZONE[a.zone], d = "";
       return `<li class="animal-item ${isSeen(a.id) ? "seen" : ""}" data-id="${a.id}">
         <div class="emoji">${a.emoji}</div>
         <div class="meta"><div class="name">${esc(a.name)}</div>
@@ -178,14 +117,15 @@
         <button class="icon-btn star ${store.fav[a.id] ? "on" : ""}" data-act="fav" aria-label="見たい">${store.fav[a.id] ? "★" : "☆"}</button>
         <button class="check ${isSeen(a.id) ? "on" : ""}" data-act="seen" aria-label="見た">✓</button>
       </li>`;
-    }).join("") : `<li class="empty">該当する動物がいません</li>`;
   }
-  $("#animalList").addEventListener("click", e => {
+  const onItemClick = e => {
     const li = e.target.closest(".animal-item"); if (!li) return;
     const act = e.target.closest("[data-act]");
     if (act) { act.dataset.act === "seen" ? toggleSeen(li.dataset.id) : toggleFav(li.dataset.id); return; }
     openDetail(li.dataset.id);
-  });
+  };
+  $("#animalList").addEventListener("click", onItemClick);
+  $("#zoneAnimals").addEventListener("click", onItemClick);
   const disc = document.createElement("p");
   disc.className = "disclaimer-inline";
   disc.innerHTML = $(".disclaimer").innerHTML;
@@ -214,13 +154,13 @@
       <div class="d-actions">
         <button class="btn ${isSeen(a.id) ? "" : "primary"}" id="dSeen">${isSeen(a.id) ? "✓ 見た！（取り消す）" : "👀 見た！"}</button>
         <button class="btn" id="dFav">${store.fav[a.id] ? "★ 見たい" : "☆ 見たい"}</button>
-        <button class="btn" id="dMap">🗺️</button>
+        <button class="btn" id="dMap">🧭 エリア</button>
       </div>
       ${seenAt ? `<div class="d-seen-at">${seenAt.toLocaleString("ja-JP", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })} に見ました</div>` : ""}
       <textarea class="d-memo" id="dMemo" placeholder="メモ（例：寝てた、ごはん中だった…）">${esc(store.memo[a.id] || "")}</textarea>`;
     $("#dSeen").onclick = () => { toggleSeen(a.id); renderDetail(); };
     $("#dFav").onclick = () => { toggleFav(a.id); renderDetail(); };
-    $("#dMap").onclick = () => { closeDetail(); showView("map"); map.setView([z.lat, z.lng], 18); setTimeout(() => zoneMarkers[z.id].openPopup(), 300); };
+    $("#dMap").onclick = () => { closeDetail(); curArea = z.area; showView("area"); renderArea(); openZone(z.id); };
     $("#dMemo").oninput = e => { const v = e.target.value; if (v) store.memo[a.id] = v; else delete store.memo[a.id]; save(); };
   }
   function closeDetail() { $("#sheet").hidden = true; current = null; }
@@ -324,7 +264,7 @@
   function refreshAll() {
     const s = seenIds();
     $("#progressMini").textContent = `見た ${s.length} / ${ANIMALS.length}`;
-    renderList(); refreshMap();
+    renderList(); renderArea();
     if ($("#view-record").classList.contains("active")) renderRecord();
   }
   refreshAll(); nextQuiz();

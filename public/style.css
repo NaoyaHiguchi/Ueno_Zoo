@@ -50,25 +50,27 @@ main { position: fixed; top: calc(var(--top-h) + env(safe-area-inset-top)); bott
 .tab span { font-size: 22px; }
 .tab.active { color: var(--accent); font-weight: 700; }
 
-/* 地図 */
-.map-controls { position: absolute; right: 12px; bottom: 16px; display: flex; flex-direction: column; gap: 10px; z-index: 500; }
-.fab { width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--card); box-shadow: 0 2px 8px rgba(0,0,0,.25); font-size: 22px; }
-.fab.on { background: var(--accent); }
-.loc-status { position: absolute; left: 12px; right: 72px; bottom: 16px; background: var(--card); padding: 8px 12px; border-radius: 10px; font-size: 13px; box-shadow: 0 2px 8px rgba(0,0,0,.2); z-index: 500; }
-.zone-pin { display: flex; flex-direction: column; align-items: center; }
-.zone-pin .bubble {
-  background: #fff; border: 3px solid var(--c); border-radius: 18px; padding: 2px 7px; font-size: 18px; line-height: 1.2;
-  box-shadow: 0 2px 6px rgba(0,0,0,.3); white-space: nowrap; color: #222;
-}
-.zone-pin .bubble small { font-size: 11px; font-weight: 700; margin-left: 2px; }
-.zone-pin.done .bubble { background: #fff6c8; }
-.zone-pin .label { margin-top: 2px; font-size: 10px; font-weight: 700; background: rgba(255,255,255,.9); color: #222; padding: 0 4px; border-radius: 4px; white-space: nowrap; }
-.me-dot { width: 18px; height: 18px; border-radius: 50%; background: #1a73e8; border: 3px solid #fff; box-shadow: 0 0 0 6px rgba(26,115,232,.25); }
-.leaflet-popup-content { margin: 10px 12px; }
-.popup-list { list-style: none; padding: 0; margin: 6px 0 0; max-height: 240px; overflow-y: auto; }
-.popup-list li { padding: 6px 2px; border-bottom: 1px solid #eee; font-size: 14px; display: flex; gap: 6px; align-items: center; cursor: pointer; }
-.popup-list li.seen { color: #2f7d4f; }
-.popup-title { font-weight: 700; font-size: 14px; }
+/* エリア */
+.seg { position: sticky; top: 0; z-index: 5; display: flex; gap: 8px; padding: 12px 16px; background: var(--bg); border-bottom: 1px solid var(--line); }
+.seg button { flex: 1; padding: 12px; border-radius: 12px; border: 2px solid var(--line); background: var(--card); font-size: 17px; font-weight: 700; }
+.seg button.active[data-area="東園"] { background: var(--east); border-color: var(--east); color: #fff; }
+.seg button.active[data-area="西園"] { background: var(--west); border-color: var(--west); color: #fff; }
+.zone-list { list-style: none; margin: 0; padding: 12px 16px 24px; }
+.zone-card { display: flex; align-items: center; gap: 12px; background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--c); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; cursor: pointer; }
+.zone-card:active { transform: scale(.99); }
+.zone-card.done { background: var(--accent-soft); }
+.zc-num { font-size: 22px; color: var(--c); font-weight: 700; }
+.zc-main { flex: 1; min-width: 0; }
+.zc-name { font-weight: 800; font-size: 16px; }
+.zc-emojis { font-size: 20px; margin: 4px 0 6px; letter-spacing: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.zone-card .track { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.zone-card .fill { height: 100%; background: var(--c); border-radius: 99px; }
+.zc-count { font-weight: 700; font-size: 14px; color: var(--sub); white-space: nowrap; }
+.zone-hint { list-style: none; text-align: center; color: var(--sub); font-size: 13px; padding: 8px 0; }
+.zone-head { position: sticky; top: 73px; z-index: 4; background: var(--bg); padding: 8px 16px 10px; border-bottom: 1px solid var(--line); }
+.zone-head h2 { font-size: 18px; margin: 4px 0 2px; }
+.back { border: 0; background: none; color: var(--accent); font-weight: 700; font-size: 15px; padding: 4px 0; }
+.zone-progress { font-size: 13px; color: var(--sub); }
 
 /* 一覧 */
 .filters { position: sticky; top: 0; background: var(--bg); padding: 12px 16px 8px; z-index: 5; border-bottom: 1px solid var(--line); }

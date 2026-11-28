@@ -142,7 +142,7 @@
     const z = ZONE[a.zone];
     const seenAt = store.seen[a.id] ? new Date(store.seen[a.id]) : null;
     $("#sheetContent").innerHTML = `
-      ${a.img ? `<figure class="d-photo"><img src="${a.img}" alt="${esc(a.name)}"><figcaption>📷 ${esc(a.credit.artist)} / <a href="${a.credit.page}" target="_blank" rel="noopener">${esc(a.credit.license)}</a>（Wikimedia Commons）</figcaption></figure>` : ""}
+      ${a.img ? `<figure class="d-photo"><img src="${a.img}" alt="${esc(a.name)}"><details class="credit"><summary aria-label="写真の情報">ⓘ</summary><div>📷 ${esc(a.credit.artist)} / <a href="${a.credit.page}" target="_blank" rel="noopener">${esc(a.credit.license)}</a>（Wikimedia Commons）</div></details></figure>` : ""}
       <div class="d-head"><div class="d-emoji">${a.emoji}</div>
         <div><h2 class="d-name">${esc(a.name)}</h2><div class="d-en">${esc(a.en)}</div></div></div>
       <div class="d-tags">

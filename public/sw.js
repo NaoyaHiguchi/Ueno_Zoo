@@ -1,5 +1,5 @@
 // オフラインでも使えるようにするサービスワーカー
-const VERSION = "v6";
+const VERSION = "v7";
 const APP = "app-" + VERSION;
 const TILES = "tiles-v1";
 const APP_FILES = [

@@ -201,3 +201,10 @@ main { position: fixed; top: calc(var(--top-h) + env(safe-area-inset-top)); bott
 .d-memo { font-size: 16px; }
 .d-sec ul li { padding: 10px 14px; border-left: 4px solid var(--accent); }
 .d-sec ul li::before { content: none; }
+.d-photo { position: relative; }
+.credit { position: absolute; left: 8px; bottom: 8px; max-width: calc(100% - 16px); font-size: 11px; line-height: 1.4; }
+.credit summary { list-style: none; width: 26px; height: 26px; border-radius: 50%; background: rgba(0,0,0,.45); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 15px; cursor: pointer; }
+.credit summary::-webkit-details-marker { display: none; }
+.credit[open] summary { margin-bottom: 4px; }
+.credit div { background: rgba(0,0,0,.7); color: #fff; padding: 6px 10px; border-radius: 8px; }
+.credit a { color: #fff; }

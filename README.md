@@ -11,15 +11,17 @@
 - 💡 豆知識ガチャ、豆知識クイズ
 - 📶 オフライン対応：一度開くとアプリ本体と表示した地図がキャッシュされる。ホーム画面にも追加できる
 
-## Cloudflare Pages で公開する
-1. Cloudflare ダッシュボード →「Workers & Pages」→「作成」→「Pages」→「Git に接続」
-2. このリポジトリを選ぶ
-3. ビルド設定は「フレームワーク：なし」、ビルドコマンドは空欄、出力ディレクトリは `/`
-4. 「保存してデプロイ」を押すと `https://<プロジェクト名>.pages.dev` で公開される
+## Cloudflare で公開する
+Cloudflare ダッシュボード →「Workers & Pages」→「作成」→ GitHub リポジトリをインポート。
+- プロジェクト名：`ueno-zoo`（`wrangler.jsonc` の `name` と同じにする）
+- ビルドコマンド：空欄
+- デプロイコマンド：`npx wrangler deploy`
+
+公開されるのは `public/` フォルダの中身です。
 
 ## データの修正
-- 動物：`data/animals-east.js`、`data/animals-west.js`
-- エリアの位置（緯度経度）：`data/zones.js`
+- 動物：`public/data/animals-east.js`、`public/data/animals-west.js`
+- エリアの位置（緯度経度）：`public/data/zones.js`
 
 ※ 展示場所はおおよその目安です。展示中の動物は変わることがあるので、[公式サイト](https://www.tokyo-zoo.net/zoo/ueno/)で確認してください。
-地図データ © OpenStreetMap contributors / Leaflet (BSD-2-Clause, `vendor/leaflet/LICENSE`)
+地図データ © OpenStreetMap contributors / Leaflet (BSD-2-Clause, `public/vendor/leaflet/LICENSE`)

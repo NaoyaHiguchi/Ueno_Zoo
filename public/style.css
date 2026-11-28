@@ -167,3 +167,10 @@ main { position: fixed; top: calc(var(--top-h) + env(safe-area-inset-top)); bott
 .disclaimer { position: fixed; left: -9999px; }
 .view .disclaimer-inline { font-size: 11px; color: var(--sub); padding: 0 16px 24px; line-height: 1.6; }
 .view .disclaimer-inline a { color: var(--accent); }
+
+.tag.pause, .pause-mini { background: #777; color: #fff; border: 0; }
+.pause-mini { font-size: 10px; border-radius: 4px; padding: 1px 4px; vertical-align: middle; font-weight: 700; }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; font-size: 13px; line-height: 1.6; }
+.facts dt { color: var(--sub); white-space: nowrap; }
+.facts dd { margin: 0; }
+.official { display: inline-block; margin-top: 12px; color: var(--accent); font-weight: 700; font-size: 14px; }

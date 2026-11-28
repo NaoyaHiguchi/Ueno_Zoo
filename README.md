@@ -1,6 +1,6 @@
 # 上野どうぶつ図鑑マップ
 
-上野動物園の地図に、動物の生態や豆知識を載せたスマホ向けWebサイトです（約100種）。
+上野動物園の動物の生態や豆知識を、展示エリアごとに見られるスマホ向けWebサイトです（公式「生き物図鑑」掲載の102種）。
 
 ## 機能
 - 🧭 エリア：東園／西園を切り替え → エリア（アイアイのすむ森など）を選ぶ → そこにいる動物の一覧
@@ -19,7 +19,7 @@ Cloudflare ダッシュボード →「Workers & Pages」→「作成」→ GitH
 公開されるのは `public/` フォルダの中身です。
 
 ## データの修正
-- 動物：`public/data/animals-east.js`、`public/data/animals-west.js`
+- 動物：`public/data/animals.js`
 - エリアと並び順：`public/data/zones.js`
 
-※ 展示場所はおおよその目安です。展示中の動物は変わることがあるので、[公式サイト](https://www.tokyo-zoo.net/zoo/ueno/)で確認してください。
+※ 動物の種類・展示エリア・分布などのデータは[上野動物園 生き物図鑑](https://www.tokyo-zoo.net/ueno/encyclopedia/index.html)をもとにしています（2026年11月時点）。説明文と豆知識は独自に作成したものです。展示中の動物は変わることがあるので、[公式サイト](https://www.tokyo-zoo.net/zoo/ueno/)で確認してください。

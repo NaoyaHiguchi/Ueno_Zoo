@@ -42,7 +42,7 @@
   // ---------- エリア（東園／西園 → エリア → 動物） ----------
   let curArea = "東園", curZone = null;
   try { curArea = localStorage.getItem(KEY + ".area") || "東園"; } catch (e) {}
-  const zonesOf = area => window.ROUTE.map(id => ZONE[id]).filter(z => z.area === area && !z.isWaypoint);
+  const zonesOf = area => window.ROUTE.map(id => ZONE[id]).filter(z => z.area === area);
   const animalsOf = zid => ANIMALS.filter(a => a.zone === zid);
   const NUM = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮";
 
@@ -112,7 +112,7 @@
       const z = ZONE[a.zone], d = "";
       return `<li class="animal-item ${isSeen(a.id) ? "seen" : ""}" data-id="${a.id}">
         <div class="emoji">${a.emoji}</div>
-        <div class="meta"><div class="name">${esc(a.name)}</div>
+        <div class="meta"><div class="name">${esc(a.name)}${a.pause ? ' <span class="pause-mini">休止中</span>' : ""}</div>
           <div class="zone"><span class="area-tag ${z.area}">${z.area}</span>${esc(z.name)}${d}</div></div>
         <button class="icon-btn star ${store.fav[a.id] ? "on" : ""}" data-act="fav" aria-label="見たい">${store.fav[a.id] ? "★" : "☆"}</button>
         <button class="check ${isSeen(a.id) ? "on" : ""}" data-act="seen" aria-label="見た">✓</button>
@@ -147,10 +147,19 @@
       <div class="d-tags">
         <span class="tag"><span class="area-tag ${z.area}">${z.area}</span>${esc(z.name)}</span>
         <span class="tag">${esc(a.cat)}</span>
-        <span class="tag ${a.status}">${STATUS_LABEL[a.status] || a.status}</span>
+        ${a.status ? `<span class="tag ${a.status}">${STATUS_LABEL[a.status] || a.status}</span>` : ""}
+        ${a.pause ? `<span class="tag pause">展示休止中</span>` : ""}
       </div>
       <div class="d-sec"><h3>🌿 生態</h3><p>${esc(a.info)}</p></div>
       <div class="d-sec"><h3>💡 豆知識</h3><ul>${a.trivia.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>
+      <div class="d-sec"><h3>📋 データ</h3><dl class="facts">
+        ${a.sci ? `<dt>学名</dt><dd><i>${esc(a.sci)}</i></dd>` : ""}
+        ${a.dist ? `<dt>分布</dt><dd>${esc(a.dist)}</dd>` : ""}
+        ${a.size ? `<dt>大きさ</dt><dd>${esc(a.size)}</dd>` : ""}
+        ${a.food ? `<dt>食べ物</dt><dd>${esc(a.food)}</dd>` : ""}
+        ${a.red ? `<dt>レッドリスト</dt><dd>${esc(a.red)}</dd>` : ""}
+      </dl>
+      <a class="official" href="${a.url}" target="_blank" rel="noopener">公式の生き物図鑑で詳しく見る ↗</a></div>
       <div class="d-actions">
         <button class="btn ${isSeen(a.id) ? "" : "primary"}" id="dSeen">${isSeen(a.id) ? "✓ 見た！（取り消す）" : "👀 見た！"}</button>
         <button class="btn" id="dFav">${store.fav[a.id] ? "★ 見たい" : "☆ 見たい"}</button>
@@ -175,13 +184,14 @@
     { id: "all", icon: "👑", name: "完全制覇", desc: "全部見る", test: s => s.length >= ANIMALS.length },
     { id: "east", icon: "🌅", name: "東園マスター", desc: "東園を全部", test: s => areaDone("東園") },
     { id: "west", icon: "🌇", name: "西園マスター", desc: "西園を全部", test: s => areaDone("西園") },
-    { id: "big5", icon: "🐘", name: "大物ハンター", desc: "ゾウ・キリン・ゴリラ・トラ・ホッキョクグマ", test: s => ["asianzou", "kirin", "gorilla", "sumatoratora", "hokkyokuguma"].every(id => store.seen[id]) },
-    { id: "rare", icon: "🦄", name: "珍獣ハンター", desc: "オカピ・コビトカバ・アイアイ", test: s => ["okapi", "kobitokaba", "aiai"].every(id => store.seen[id]) },
+    { id: "big5", icon: "🐘", name: "大物ハンター", desc: "ゾウ・キリン・ゴリラ・トラ・ホッキョクグマ", test: s => ["asian-elephant", "giraffe", "western-lowland-gorilla", "sumatran-tiger", "polar-bear"].every(id => store.seen[id]) },
+    { id: "rare", icon: "🦄", name: "珍獣ハンター", desc: "コビトカバ・アイアイ・ツチブタ・ハリモグラ", test: s => ["pygmy-hippopotamus", "aye-aye", "aardvark", "short-beaked-echidna"].every(id => store.seen[id]) },
     { id: "cr", icon: "🛡️", name: "守りたい命", desc: "CR(絶滅寸前)を5種", test: s => s.filter(id => BY_ID[id].status === "CR").length >= 5 },
     { id: "bird", icon: "🪶", name: "バードウォッチャー", desc: "鳥類を15種", test: s => s.filter(id => BY_ID[id].cat === "鳥類").length >= 15 },
     { id: "reptile", icon: "🐊", name: "は虫類好き", desc: "爬虫類・両生類を8種", test: s => s.filter(id => ["爬虫類", "両生類"].includes(BY_ID[id].cat)).length >= 8 },
-    { id: "night", icon: "🌙", name: "夜の住人", desc: "アイアイ・スローロリス・ショウガラゴ", test: s => ["aiai", "slowloris", "galago"].every(id => store.seen[id]) },
-    { id: "wild", icon: "🔭", name: "野鳥も見た", desc: "不忍池の鳥を2種", test: s => s.filter(id => BY_ID[id].zone === "shinobazu").length >= 2 }
+    { id: "night", icon: "🌙", name: "夜の住人", desc: "アイアイ・スンダスローロリス・ショウガラゴ", test: s => ["aye-aye", "greater-slow-loris", "lesser-bushbaby"].every(id => store.seen[id]) },
+    { id: "japan", icon: "🗾", name: "日本の生き物通", desc: "「日本の動物」エリアを全部", test: s => ANIMALS.filter(a => a.zone === "nihon").every(a => store.seen[a.id]) },
+    { id: "hoshi", icon: "🆘", name: "未来へつなぐ", desc: "CR・ENを15種", test: s => s.filter(id => ["CR", "EN"].includes(BY_ID[id].status)).length >= 15 }
   ];
   function areaDone(area) { return ANIMALS.filter(a => ZONE[a.zone].area === area).every(a => store.seen[a.id]); }
   const seenIds = () => Object.keys(store.seen).filter(id => BY_ID[id]);

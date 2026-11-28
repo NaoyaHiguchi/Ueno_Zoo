@@ -1,10 +1,10 @@
 // オフラインでも使えるようにするサービスワーカー
-const VERSION = "v2";
+const VERSION = "v3";
 const APP = "app-" + VERSION;
 const TILES = "tiles-v1";
 const APP_FILES = [
   "./", "index.html", "style.css", "app.js", "manifest.webmanifest", "icon.svg",
-  "data/zones.js", "data/animals-east.js", "data/animals-west.js"
+  "data/zones.js", "data/animals.js"
 ];
 
 self.addEventListener("install", e => {

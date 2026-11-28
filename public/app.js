@@ -37,7 +37,11 @@
     $$(".tab").forEach(t => t.classList.toggle("active", t.dataset.view === name));
     if (name === "record") renderRecord();
   }
-  $$(".tab").forEach(t => t.addEventListener("click", () => showView(t.dataset.view)));
+  $$(".tab").forEach(t => t.addEventListener("click", () => {
+    // 「マップ」タブを押したら、エリアの中にいても園内マップのページに戻る
+    if (t.dataset.view === "area") { closeZone(); $("#view-area").scrollTo({ top: 0, behavior: "smooth" }); }
+    showView(t.dataset.view);
+  }));
 
   // ---------- エリア（東園／西園 → エリア → 動物） ----------
   let curArea = "東園", curZone = null;
@@ -103,8 +107,6 @@
     $("#areaMap").innerHTML = svg + "</svg>";
   }
   $("#areaMap").addEventListener("click", e => { const g = e.target.closest("[data-zone]"); if (g) openZone(g.dataset.zone); });
-  try { if (localStorage.getItem(KEY + ".map") === "0") $("#mapCard").open = false; } catch (e) {}
-  $("#mapCard").addEventListener("toggle", () => { try { localStorage.setItem(KEY + ".map", $("#mapCard").open ? "1" : "0"); } catch (e) {} });
 
   function renderZone() {
     const z = ZONE[curZone], list = animalsOf(z.id), n = list.filter(a => isSeen(a.id)).length;
@@ -170,6 +172,18 @@
   };
   $("#animalList").addEventListener("click", onItemClick);
   $("#zoneAnimals").addEventListener("click", onItemClick);
+  // 図鑑：下にスクロールしたら絞り込みを隠し、検索欄だけ残す
+  (() => {
+    const v = $("#view-list"), f = $("#filters");
+    let lastY = 0;
+    v.addEventListener("scroll", () => {
+      const y = v.scrollTop;
+      if (y < 20) { f.classList.remove("compact"); lastY = y; return; }
+      if (y > lastY + 8 && y > 60) { f.classList.add("compact"); lastY = y; }
+      else if (y < lastY - 24) { f.classList.remove("compact"); lastY = y; }
+      else if (y > lastY) lastY = y;
+    }, { passive: true });
+  })();
   const disc = document.createElement("p");
   disc.className = "disclaimer-inline";
   disc.innerHTML = $(".disclaimer").innerHTML;
@@ -208,7 +222,7 @@
       <div class="d-actions">
         <button class="btn ${isSeen(a.id) ? "" : "primary"}" id="dSeen">${isSeen(a.id) ? "✓ 見た！（取り消す）" : "👀 見た！"}</button>
         <button class="btn" id="dFav">${store.fav[a.id] ? "★ 見たい" : "☆ 見たい"}</button>
-        <button class="btn" id="dMap">🧭 エリア</button>
+        <button class="btn" id="dMap">🗺️ エリア</button>
       </div>
       ${seenAt ? `<div class="d-seen-at">${seenAt.toLocaleString("ja-JP", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })} に見ました</div>` : ""}
       <textarea class="d-memo" id="dMemo" placeholder="メモ（例：寝てた、ごはん中だった…）">${esc(store.memo[a.id] || "")}</textarea>`;

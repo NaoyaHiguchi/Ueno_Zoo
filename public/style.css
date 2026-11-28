@@ -253,3 +253,18 @@ main { position: fixed; top: calc(var(--top-h) + env(safe-area-inset-top)); bott
 }
 .m-count { font-size: 11px; font-weight: 800; fill: var(--sub); pointer-events: none; }
 .m-zone.done .m-count { fill: #2f7d4f; }
+
+/* マップページ */
+.map-title { font-weight: 800; font-size: 15px; }
+
+/* 図鑑の検索・絞り込み（コンパクト） */
+.filters { padding: 8px 16px 6px; }
+#search { padding: 8px 14px; font-size: 16px; border-radius: 99px; }
+.chip-row { display: flex; align-items: center; gap: 6px; overflow-x: auto; margin-top: 6px; padding-bottom: 2px; scrollbar-width: none;
+  max-height: 40px; transition: max-height .2s ease, opacity .2s ease, margin .2s ease; }
+.chip-row::-webkit-scrollbar { display: none; }
+.chip-row .chips { margin-top: 0; flex: none; gap: 4px; overflow: visible; }
+.chip-row .chip { padding: 4px 10px; font-size: 12.5px; }
+.chip-sep { flex: none; width: 1px; height: 18px; background: var(--line); }
+.filters.compact .chip-row { max-height: 0; opacity: 0; margin-top: 0; pointer-events: none; }
+#view-list { overflow-anchor: none; }

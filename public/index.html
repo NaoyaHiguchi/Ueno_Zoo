@@ -25,16 +25,16 @@
         <button data-area="西園">🌇 西園</button>
       </div>
       <div id="zonePane">
-        <details class="map-card" id="mapCard" open>
-          <summary>🗺️ 園内マップ（イメージ図）</summary>
+        <div class="map-card" id="mapCard">
+          <div class="map-title">🗺️ 園内マップ（イメージ図）</div>
           <div id="areaMap"></div>
           <p class="map-note">位置関係のイメージです。番号をタップするとエリアの動物が見られます。正確な地図は<a href="https://ueno-zoo.smartmap-pro.com/maps/574bp3oN/display" target="_blank" rel="noopener">公式デジタルマップ</a>へ。</p>
-        </details>
+        </div>
         <ul id="zoneList" class="zone-list"></ul>
       </div>
       <div id="zoneDetail" hidden>
         <div class="zone-head">
-          <button id="btnBack" class="back">‹ エリア一覧</button>
+          <button id="btnBack" class="back">‹ マップに戻る</button>
           <h2 id="zoneTitle"></h2>
           <div id="zoneProgress" class="zone-progress"></div>
         </div>
@@ -44,20 +44,24 @@
 
     <!-- 一覧 -->
     <section id="view-list" class="view">
-      <div class="filters">
-        <input id="search" type="search" placeholder="動物名で検索（例：ゾウ、ペンギン）">
-        <div class="chips" id="areaChips">
-          <button class="chip active" data-area="">すべて</button>
-          <button class="chip" data-area="東園">東園</button>
-          <button class="chip" data-area="西園">西園</button>
+      <div class="filters" id="filters">
+        <input id="search" type="search" placeholder="🔍 動物名で検索">
+        <div class="chip-row" id="chipRow">
+          <div class="chips" id="areaChips">
+            <button class="chip active" data-area="">全園</button>
+            <button class="chip" data-area="東園">東園</button>
+            <button class="chip" data-area="西園">西園</button>
+          </div>
+          <span class="chip-sep"></span>
+          <div class="chips" id="stateChips">
+            <button class="chip active" data-state="">全部</button>
+            <button class="chip" data-state="unseen">まだ</button>
+            <button class="chip" data-state="seen">見た！</button>
+            <button class="chip" data-state="fav">★見たい</button>
+          </div>
+          <span class="chip-sep"></span>
+          <div class="chips" id="catChips"></div>
         </div>
-        <div class="chips" id="stateChips">
-          <button class="chip active" data-state="">全部</button>
-          <button class="chip" data-state="unseen">まだ</button>
-          <button class="chip" data-state="seen">見た！</button>
-          <button class="chip" data-state="fav">★見たい</button>
-        </div>
-        <div class="chips" id="catChips"></div>
       </div>
       <ul id="animalList" class="animal-list"></ul>
     </section>
@@ -95,7 +99,7 @@
   </main>
 
   <nav class="tabbar">
-    <button class="tab active" data-view="area"><span>🧭</span>エリア</button>
+    <button class="tab active" data-view="area"><span>🗺️</span>マップ</button>
     <button class="tab" data-view="list"><span>📖</span>図鑑</button>
     <button class="tab" data-view="record"><span>✅</span>記録</button>
     <button class="tab" data-view="trivia"><span>💡</span>豆知識</button>

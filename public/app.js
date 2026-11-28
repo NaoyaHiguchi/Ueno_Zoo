@@ -218,7 +218,7 @@
     const badges = BADGES.filter(b => b.test(s)).map(b => b.icon).join("");
     const text = `上野動物園で ${s.length} / ${ANIMALS.length} 種の動物を見ました！ ${badges}\n` + s.slice(0, 20).map(id => BY_ID[id].emoji).join("");
     try {
-      if (navigator.share) await navigator.share({ title: "上野どうぶつ図鑑マップ", text, url: location.href });
+      if (navigator.share) await navigator.share({ title: "上野どうぶつ図鑑", text, url: location.href });
       else { await navigator.clipboard.writeText(text + "\n" + location.href); toast("コピーしました"); }
     } catch (e) {}
   });

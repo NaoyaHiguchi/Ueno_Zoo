@@ -60,8 +60,35 @@
         <div class="zc-count">${done ? "🎉" : ""}${n}/${list.length}</div>
       </li>`;
     }).join("") + `<li class="zone-hint">${curArea === "東園" ? "西園へは「いそっぷ橋」を渡って行けます 🌉" : "東園へは「いそっぷ橋」を渡って戻れます 🌉"}</li>`;
+    renderMap();
     if (curZone) renderZone();
   }
+  function renderMap() {
+    const M = (window.MAPS || {})[curArea]; if (!M) return;
+    const col = AREA_COLOR[curArea];
+    const zs = zonesOf(curArea);
+    let svg = `<svg viewBox="${M.viewBox}" class="area-map" role="img" aria-label="${curArea}のマップ">`;
+    svg += `<path d="${M.outline}" class="m-park"/>`;
+    (M.water || []).forEach(w => { svg += `<ellipse cx="${w.cx}" cy="${w.cy}" rx="${w.rx}" ry="${w.ry}" class="m-water"/>`; });
+    (M.landmarks || []).forEach(l => {
+      svg += `<text x="${l.x}" y="${l.y}" text-anchor="${l.anchor || "middle"}" class="${l.gate ? "m-gate" : l.water ? "m-wlabel" : "m-small"}">${esc(l.text)}</text>`;
+    });
+    zs.forEach((z, i) => {
+      const p = M.pos[z.id]; if (!p) return;
+      const list = animalsOf(z.id), n = list.filter(a => isSeen(a.id)).length, done = n === list.length;
+      const label = (window.MAP_LABEL || {})[z.id] || z.name;
+      svg += `<g class="m-zone ${done ? "done" : ""}" data-zone="${z.id}" tabindex="0">
+        <circle cx="${p[0]}" cy="${p[1]}" r="13" fill="${done ? "#2f7d4f" : col}"/>
+        <text x="${p[0]}" y="${p[1] + 4.5}" text-anchor="middle" class="m-num">${done ? "✓" : i + 1}</text>
+        <text x="${p[0]}" y="${p[1] + 25}" text-anchor="middle" class="m-label">${esc(label)}</text>
+      </g>`;
+    });
+    $("#areaMap").innerHTML = svg + "</svg>";
+  }
+  $("#areaMap").addEventListener("click", e => { const g = e.target.closest("[data-zone]"); if (g) openZone(g.dataset.zone); });
+  try { if (localStorage.getItem(KEY + ".map") === "0") $("#mapCard").open = false; } catch (e) {}
+  $("#mapCard").addEventListener("toggle", () => { try { localStorage.setItem(KEY + ".map", $("#mapCard").open ? "1" : "0"); } catch (e) {} });
+
   function renderZone() {
     const z = ZONE[curZone], list = animalsOf(z.id), n = list.filter(a => isSeen(a.id)).length;
     $("#zoneTitle").innerHTML = `<span class="area-tag ${z.area}">${z.area}</span>${esc(z.name)}`;

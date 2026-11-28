@@ -208,3 +208,25 @@ main { position: fixed; top: calc(var(--top-h) + env(safe-area-inset-top)); bott
 .credit[open] summary { margin-bottom: 4px; }
 .credit div { background: rgba(0,0,0,.7); color: #fff; padding: 6px 10px; border-radius: 8px; }
 .credit a { color: #fff; }
+
+/* 簡略マップ */
+.map-card { margin: 12px 16px 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+.map-card summary { font-weight: 800; font-size: 15px; cursor: pointer; }
+.area-map { width: 100%; height: auto; display: block; margin-top: 8px; max-height: 62vh; }
+.m-park { fill: #cfe8d3; stroke: #8fc29b; stroke-width: 2; }
+.m-water { fill: #bfdcef; stroke: #94c3e0; stroke-width: 1.5; }
+.m-wlabel { fill: #3f7fa8; font-size: 13px; font-weight: 700; }
+.m-gate { fill: var(--sub); font-size: 10.5px; font-weight: 700; }
+.m-small { fill: #4e7a58; font-size: 9px; }
+.m-zone { cursor: pointer; }
+.m-zone circle { stroke: #fff; stroke-width: 2.5; filter: drop-shadow(0 1px 2px rgba(0,0,0,.3)); }
+.m-num { fill: #fff; font-size: 13px; font-weight: 800; pointer-events: none; }
+.m-label { fill: #1f2a24; font-size: 9.5px; font-weight: 700; paint-order: stroke; stroke: rgba(255,255,255,.9); stroke-width: 3px; pointer-events: none; }
+.map-note { font-size: 12px; color: var(--sub); margin: 6px 0 2px; line-height: 1.5; }
+.map-note a { color: var(--accent); }
+@media (prefers-color-scheme: dark) {
+  .m-park { fill: #23392c; stroke: #3b5e46; }
+  .m-water { fill: #1d3444; stroke: #2c4d63; }
+  .m-label { fill: #e8efe9; stroke: rgba(0,0,0,.7); }
+  .m-small { fill: #9fb0a6; }
+}

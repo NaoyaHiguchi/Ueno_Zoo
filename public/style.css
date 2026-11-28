@@ -212,21 +212,42 @@ main { position: fixed; top: calc(var(--top-h) + env(safe-area-inset-top)); bott
 /* 簡略マップ */
 .map-card { margin: 12px 16px 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; }
 .map-card summary { font-weight: 800; font-size: 15px; cursor: pointer; }
-.area-map { width: 100%; height: auto; display: block; margin-top: 8px; max-height: 62vh; }
-.m-park { fill: #cfe8d3; stroke: #8fc29b; stroke-width: 2; }
-.m-water { fill: #bfdcef; stroke: #94c3e0; stroke-width: 1.5; }
-.m-wlabel { fill: #3f7fa8; font-size: 13px; font-weight: 700; }
-.m-gate { fill: var(--sub); font-size: 10.5px; font-weight: 700; }
-.m-small { fill: #4e7a58; font-size: 9px; }
-.m-zone { cursor: pointer; }
-.m-zone circle { stroke: #fff; stroke-width: 2.5; filter: drop-shadow(0 1px 2px rgba(0,0,0,.3)); }
-.m-num { fill: #fff; font-size: 13px; font-weight: 800; pointer-events: none; }
-.m-label { fill: #1f2a24; font-size: 9.5px; font-weight: 700; paint-order: stroke; stroke: rgba(255,255,255,.9); stroke-width: 3px; pointer-events: none; }
+.area-map { width: 100%; height: auto; display: block; margin-top: 8px; max-height: 66vh; font-family: inherit; }
+.m-park-shadow { fill: rgba(0,0,0,.08); }
+.m-park { fill: url(#grass); stroke: #7fb48b; stroke-width: 2.5; }
+.m-grass { fill: #d5ecd8; }
+.m-grass-dot { fill: #bfe0c5; }
+.m-water { fill: #b9dbf0; stroke: #8cc0df; stroke-width: 1.5; }
+.m-wlabel { fill: #2f6f99; font-size: 15px; font-weight: 800; letter-spacing: .1em; }
+.m-path-edge { fill: none; stroke: #c9c2ae; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.m-path { fill: none; stroke: #fbf8f0; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.m-tree { fill: #8cc79a; }
+.m-tree-hi { fill: #b4dfbd; }
+.m-encl { fill: #f3e9d6; stroke-width: 2.5; filter: drop-shadow(0 1.5px 1.5px rgba(0,0,0,.18)); }
+.m-zone.done .m-encl { fill: #e2f2e5; }
+.m-zone:active .m-encl, .m-zone:hover .m-encl { fill: #fff6df; }
+.m-emoji { font-size: 17px; pointer-events: none; }
+.m-bar-bg { fill: rgba(0,0,0,.1); }
+.m-badge { stroke: #fff; stroke-width: 2; }
+.m-num { fill: #fff; font-size: 11px; font-weight: 800; pointer-events: none; }
+.m-label { fill: #1f2a24; font-size: 9px; font-weight: 800; paint-order: stroke; stroke: rgba(255,255,255,.92); stroke-width: 3px; pointer-events: none; }
+.m-gate { fill: #5d4b2e; font-size: 10px; font-weight: 800; paint-order: stroke; stroke: rgba(255,255,255,.85); stroke-width: 3px; }
+.m-small { fill: #4e7a58; font-size: 8.5px; font-weight: 700; }
+.m-icon { font-size: 16px; }
+.m-compass circle { fill: rgba(255,255,255,.85); stroke: #9aa; stroke-width: 1; }
+.m-compass path { fill: #c0392b; }
+.m-compass text { font-size: 7px; font-weight: 800; fill: #555; }
 .map-note { font-size: 12px; color: var(--sub); margin: 6px 0 2px; line-height: 1.5; }
 .map-note a { color: var(--accent); }
 @media (prefers-color-scheme: dark) {
-  .m-park { fill: #23392c; stroke: #3b5e46; }
+  .m-grass { fill: #22382a; } .m-grass-dot { fill: #2a4433; }
+  .m-park { stroke: #3b5e46; }
   .m-water { fill: #1d3444; stroke: #2c4d63; }
-  .m-label { fill: #e8efe9; stroke: rgba(0,0,0,.7); }
+  .m-wlabel { fill: #8cc0df; }
+  .m-path-edge { stroke: #3a4a40; } .m-path { stroke: #4d5f54; }
+  .m-tree { fill: #2f5a3b; } .m-tree-hi { fill: #3d6e4a; }
+  .m-encl { fill: #3a3326; } .m-zone.done .m-encl { fill: #23392c; }
+  .m-label { fill: #e8efe9; stroke: rgba(0,0,0,.75); }
+  .m-gate { fill: #e0cfa8; stroke: rgba(0,0,0,.7); }
   .m-small { fill: #9fb0a6; }
 }

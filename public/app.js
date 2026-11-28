@@ -67,22 +67,40 @@
     const M = (window.MAPS || {})[curArea]; if (!M) return;
     const col = AREA_COLOR[curArea];
     const zs = zonesOf(curArea);
-    let svg = `<svg viewBox="${M.viewBox}" class="area-map" role="img" aria-label="${curArea}のマップ">`;
-    svg += `<path d="${M.outline}" class="m-park"/>`;
-    (M.water || []).forEach(w => { svg += `<ellipse cx="${w.cx}" cy="${w.cy}" rx="${w.rx}" ry="${w.ry}" class="m-water"/>`; });
-    (M.landmarks || []).forEach(l => {
-      svg += `<text x="${l.x}" y="${l.y}" text-anchor="${l.anchor || "middle"}" class="${l.gate ? "m-gate" : l.water ? "m-wlabel" : "m-small"}">${esc(l.text)}</text>`;
+    const vb = M.viewBox.split(" ").map(Number);
+    let svg = `<svg viewBox="${M.viewBox}" class="area-map" role="img" aria-label="${curArea}のマップ">
+      <defs><pattern id="grass" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" class="m-grass"/><circle cx="2" cy="2" r=".7" class="m-grass-dot"/><circle cx="6" cy="6" r=".7" class="m-grass-dot"/></pattern></defs>`;
+    svg += `<path d="${M.outline}" class="m-park-shadow" transform="translate(0,3)"/><path d="${M.outline}" class="m-park"/>`;
+    (M.water || []).forEach(w => {
+      svg += `<path d="${w.d}" class="m-water"/>`;
+      if (w.label) svg += `<text x="${w.lx}" y="${w.ly}" text-anchor="middle" class="m-wlabel">${esc(w.label)}</text><text x="${w.lx}" y="${w.ly + 16}" text-anchor="middle" class="m-small">🦆 カモやカワウも</text>`;
     });
+    (M.paths || []).forEach(d => { svg += `<path d="${d}" class="m-path-edge"/>`; });
+    (M.paths || []).forEach(d => { svg += `<path d="${d}" class="m-path"/>`; });
+    (M.trees || []).forEach(([x, y]) => { svg += `<circle cx="${x}" cy="${y}" r="5" class="m-tree"/><circle cx="${x - 1.5}" cy="${y - 1.5}" r="2" class="m-tree-hi"/>`; });
     zs.forEach((z, i) => {
-      const p = M.pos[z.id]; if (!p) return;
+      const Z = M.zones[z.id]; if (!Z) return;
+      const [x, y, w, h] = Z.box;
       const list = animalsOf(z.id), n = list.filter(a => isSeen(a.id)).length, done = n === list.length;
       const label = (window.MAP_LABEL || {})[z.id] || z.name;
-      svg += `<g class="m-zone ${done ? "done" : ""}" data-zone="${z.id}" tabindex="0">
-        <circle cx="${p[0]}" cy="${p[1]}" r="13" fill="${done ? "#2f7d4f" : col}"/>
-        <text x="${p[0]}" y="${p[1] + 4.5}" text-anchor="middle" class="m-num">${done ? "✓" : i + 1}</text>
-        <text x="${p[0]}" y="${p[1] + 25}" text-anchor="middle" class="m-label">${esc(label)}</text>
+      const em = Z.emoji.join("");
+      svg += `<g class="m-zone ${done ? "done" : ""}" data-zone="${z.id}" tabindex="0" role="button" aria-label="${esc(z.name)}">
+        <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" class="m-encl" style="stroke:${done ? "#2f7d4f" : col}"/>
+        <text x="${x + w / 2}" y="${y + h / 2 + 6}" text-anchor="middle" class="m-emoji">${em}</text>
+        <rect x="${x + 6}" y="${y + h - 3}" width="${w - 12}" height="4" rx="2" class="m-bar-bg"/>
+        <rect x="${x + 6}" y="${y + h - 3}" width="${(w - 12) * n / list.length}" height="4" rx="2" fill="${done ? "#2f7d4f" : col}"/>
+        <circle cx="${x}" cy="${y}" r="10" fill="${done ? "#2f7d4f" : col}" class="m-badge"/>
+        <text x="${x}" y="${y + 4}" text-anchor="middle" class="m-num">${done ? "✓" : i + 1}</text>
+        <text x="${x + w / 2}" y="${y + h + 13}" text-anchor="middle" class="m-label">${esc(label)}</text>
       </g>`;
     });
+    (M.landmarks || []).forEach(l => {
+      if (l.icon) svg += `<text x="${l.ix}" y="${l.iy}" text-anchor="middle" class="m-icon">${l.icon}</text>`;
+      svg += `<text x="${l.x}" y="${l.y}" text-anchor="${l.anchor || "middle"}" class="${l.gate ? "m-gate" : "m-small"}">${esc(l.text)}</text>`;
+    });
+    // 方位記号
+    const cx = vb[2] - 18, cy = 20;
+    svg += `<g class="m-compass"><circle cx="${cx}" cy="${cy}" r="12"/><path d="M${cx},${cy - 9} L${cx + 4},${cy + 3} L${cx},${cy} L${cx - 4},${cy + 3} Z"/><text x="${cx}" y="${cy + 10}" text-anchor="middle">N</text></g>`;
     $("#areaMap").innerHTML = svg + "</svg>";
   }
   $("#areaMap").addEventListener("click", e => { const g = e.target.closest("[data-zone]"); if (g) openZone(g.dataset.zone); });

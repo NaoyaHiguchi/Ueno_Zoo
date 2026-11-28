@@ -1,5 +1,5 @@
 // オフラインでも使えるようにするサービスワーカー
-const VERSION = "v13";
+const VERSION = "v15";
 const APP = "app-" + VERSION;
 const TILES = "tiles-v1";
 const APP_FILES = [
@@ -16,8 +16,8 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET") return;
-  // 地図タイル：一度見た場所はキャッシュ（電波が弱くても表示）
-  if (url.hostname.endsWith("tile.openstreetmap.org")) {
+  // Webフォント：一度読み込んだらキャッシュ
+  if (url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com" || url.hostname.endsWith("tile.openstreetmap.org")) {
     e.respondWith(caches.open(TILES).then(async c => {
       const hit = await c.match(e.request);
       if (hit) return hit;

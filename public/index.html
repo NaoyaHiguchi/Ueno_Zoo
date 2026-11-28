@@ -5,47 +5,59 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>上野どうぶつ図鑑</title>
   <meta name="description" content="上野動物園のエリア別 動物の生態・豆知識。見た！チェックリスト付き。">
-  <meta name="theme-color" content="#2f7d4f">
+  <meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151613" media="(prefers-color-scheme: dark)">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="topbar">
-    <h1>🐼 上野どうぶつ図鑑</h1>
-    <div class="progress-mini" id="progressMini">0 / 0</div>
+    <div class="brand">
+      <h1>上野どうぶつ図鑑</h1>
+      <span class="brand-sub">UENO ZOO FIELD GUIDE</span>
+    </div>
+    <div class="progress-mini"><span class="pm-label">見た</span><b id="progressMini">0</b><span class="pm-total" id="progressTotal">/0</span></div>
   </header>
 
   <main>
-    <!-- エリア -->
+    <!-- マップ -->
     <section id="view-area" class="view active">
-      <div class="seg" id="areaSeg">
-        <button data-area="東園">🌅 東園</button>
-        <button data-area="西園">🌇 西園</button>
+      <div class="seg" id="areaSeg" role="tablist">
+        <button data-area="東園" role="tab"><span class="seg-ja">東園</span><span class="seg-en">EAST</span></button>
+        <button data-area="西園" role="tab"><span class="seg-ja">西園</span><span class="seg-en">WEST</span></button>
       </div>
       <div id="zonePane">
-        <div class="map-card" id="mapCard">
-          <div class="map-title">🗺️ 園内マップ（イメージ図）</div>
+        <div class="map-wrap">
           <div id="areaMap"></div>
-          <p class="map-note">位置関係のイメージです。番号をタップするとエリアの動物が見られます。正確な地図は<a href="https://ueno-zoo.smartmap-pro.com/maps/574bp3oN/display" target="_blank" rel="noopener">公式デジタルマップ</a>へ。</p>
+          <p class="map-note">位置関係のイメージ図です。番号をタップするとエリアの動物が見られます。正確な地図は<a href="https://ueno-zoo.smartmap-pro.com/maps/574bp3oN/display" target="_blank" rel="noopener">公式デジタルマップ</a>へ。</p>
         </div>
+        <div class="section-head"><span class="eyebrow">AREAS</span><h2>エリア</h2></div>
         <ul id="zoneList" class="zone-list"></ul>
       </div>
       <div id="zoneDetail" hidden>
         <div class="zone-head">
-          <button id="btnBack" class="back">‹ マップに戻る</button>
-          <h2 id="zoneTitle"></h2>
-          <div id="zoneProgress" class="zone-progress"></div>
+          <button id="btnBack" class="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>マップに戻る</button>
+          <div class="zone-head-row">
+            <h2 id="zoneTitle"></h2>
+            <div id="zoneProgress" class="zone-progress"></div>
+          </div>
         </div>
-        <ul id="zoneAnimals" class="animal-list"></ul>
+        <ul id="zoneAnimals" class="animal-grid"></ul>
       </div>
     </section>
 
-    <!-- 一覧 -->
+    <!-- 図鑑 -->
     <section id="view-list" class="view">
       <div class="filters" id="filters">
-        <input id="search" type="search" placeholder="🔍 動物名で検索">
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+          <input id="search" type="search" placeholder="動物名で検索">
+        </label>
         <div class="chip-row" id="chipRow">
           <div class="chips" id="areaChips">
             <button class="chip active" data-area="">全園</button>
@@ -54,33 +66,36 @@
           </div>
           <span class="chip-sep"></span>
           <div class="chips" id="stateChips">
-            <button class="chip active" data-state="">全部</button>
+            <button class="chip active" data-state="">すべて</button>
             <button class="chip" data-state="unseen">まだ</button>
-            <button class="chip" data-state="seen">見た！</button>
-            <button class="chip" data-state="fav">★見たい</button>
+            <button class="chip" data-state="seen">見た</button>
+            <button class="chip" data-state="fav">見たい</button>
           </div>
           <span class="chip-sep"></span>
           <div class="chips" id="catChips"></div>
         </div>
       </div>
-      <ul id="animalList" class="animal-list"></ul>
+      <ul id="animalList" class="animal-grid"></ul>
     </section>
 
     <!-- 記録 -->
     <section id="view-record" class="view">
       <div class="record">
-        <div class="ring-wrap">
-          <svg viewBox="0 0 120 120" class="ring"><circle cx="60" cy="60" r="52" class="ring-bg"/><circle cx="60" cy="60" r="52" class="ring-fg" id="ringFg"/></svg>
-          <div class="ring-text"><b id="seenCount">0</b><span id="totalCount">/ 0 種</span></div>
+        <div class="section-head"><span class="eyebrow">RECORD</span><h2>今日の記録</h2></div>
+        <div class="score">
+          <b id="seenCount">0</b><span id="totalCount">/ 0 種</span>
         </div>
+        <div class="bar total"><div class="fill" id="totalFill"></div></div>
         <div class="area-bars" id="areaBars"></div>
-        <h2>🏅 バッジ</h2>
+
+        <div class="section-head"><span class="eyebrow">SEALS</span><h2>あつめた印</h2></div>
         <div class="badges" id="badges"></div>
-        <h2>📝 見た！の記録</h2>
+
+        <div class="section-head"><span class="eyebrow">LOG</span><h2>見た動物</h2></div>
         <ol class="timeline" id="timeline"></ol>
         <div class="record-actions">
-          <button id="btnShare" class="btn">結果をシェア</button>
-          <button id="btnReset" class="btn danger">記録をリセット</button>
+          <button id="btnShare" class="btn">記録をシェア</button>
+          <button id="btnReset" class="btn ghost danger">リセット</button>
         </div>
       </div>
     </section>
@@ -88,35 +103,42 @@
     <!-- 豆知識 -->
     <section id="view-trivia" class="view">
       <div class="gacha">
-        <p class="gacha-lead">ボタンを押すと、ランダムに豆知識が出てきます。</p>
-        <div class="gacha-card" id="gachaCard"><span class="gacha-emoji">🎲</span><p>豆知識ガチャを回してみよう！</p></div>
-        <button id="btnGacha" class="btn big">🎰 豆知識ガチャ</button>
-        <h2>❓ クイズ</h2>
+        <div class="section-head"><span class="eyebrow">DID YOU KNOW</span><h2>豆知識</h2></div>
+        <div class="gacha-card" id="gachaCard">
+          <p class="gacha-empty">ボタンを押すと、動物の意外な一面が出てきます。</p>
+        </div>
+        <button id="btnGacha" class="btn primary wide">豆知識をひく</button>
+
+        <div class="section-head"><span class="eyebrow">QUIZ</span><h2>これは誰のこと？</h2></div>
         <div class="quiz" id="quiz"></div>
-        <button id="btnQuiz" class="btn">次の問題</button>
+        <button id="btnQuiz" class="btn wide">次の問題</button>
       </div>
     </section>
   </main>
 
   <nav class="tabbar">
-    <button class="tab active" data-view="area"><span>🗺️</span>マップ</button>
-    <button class="tab" data-view="list"><span>📖</span>図鑑</button>
-    <button class="tab" data-view="record"><span>✅</span>記録</button>
-    <button class="tab" data-view="trivia"><span>💡</span>豆知識</button>
+    <button class="tab active" data-view="area">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg>マップ</button>
+    <button class="tab" data-view="list">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4.3 9.5 4.3 12 6c2.5-1.7 5.5-1.7 8-.5V19c-2.5-1.2-5.5-1.2-8 .5-2.5-1.7-5.5-1.7-8-.5z"/><path d="M12 6v13.5"/></svg>図鑑</button>
+    <button class="tab" data-view="record">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.2 12.2l2.6 2.6 5-5.3"/></svg>記録</button>
+    <button class="tab" data-view="trivia">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5h6M10 20.5h4"/><path d="M12 3.5a6 6 0 00-3.6 10.8c.6.5 1 1.2 1 2V17h5.2v-.7c0-.8.4-1.5 1-2A6 6 0 0012 3.5z"/></svg>豆知識</button>
   </nav>
 
   <!-- 詳細シート -->
   <div id="sheet" class="sheet" hidden>
     <div class="sheet-backdrop" data-close></div>
     <div class="sheet-body" role="dialog" aria-modal="true">
-      <button class="sheet-close" data-close aria-label="閉じる">×</button>
+      <button class="sheet-close" data-close aria-label="閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       <div id="sheetContent"></div>
     </div>
   </div>
 
   <div id="toast" class="toast" hidden></div>
 
-  <p class="disclaimer" aria-hidden="true">※ 掲載種と展示エリアは公式「生き物図鑑」（2026年11月時点）をもとにしています。展示中の動物は変わることがあるため、最新情報は<a href="https://www.tokyo-zoo.net/zoo/ueno/" target="_blank" rel="noopener">上野動物園公式サイト</a>で確認してください。</p>
+  <p class="disclaimer" aria-hidden="true">掲載種と展示エリアは公式「生き物図鑑」（2026年11月時点）をもとにしています。展示中の動物は変わることがあるため、最新情報は<a href="https://www.tokyo-zoo.net/zoo/ueno/" target="_blank" rel="noopener">上野動物園公式サイト</a>で確認してください。</p>
 
   <script src="data/zones.js"></script>
   <script src="data/animals.js"></script>

@@ -3,18 +3,19 @@
    紙（生成り）× 墨 × 森の緑 × 朱。見出しは明朝、本文はゴシック。
    ========================================================= */
 :root {
-  --paper: #f6f3ee;
-  --surface: #fffdf9;
+  --paper: #fbf6f2;
+  --surface: #fffdfb;
   --ink: #1d1e1b;
   --ink-2: #4c4d47;
   --mute: #8a887e;
   --line: #e6e1d7;
   --line-2: #d6cfc1;
-  --forest: #2c4a3e;
-  --forest-soft: #e4ebe5;
-  --shu: #b4472c;          /* 朱 */
-  --east: #b4472c;
-  --west: #34567a;
+  --forest: #2a9a7a;       /* 見た＝ミント */
+  --forest-soft: #dcf2ea;
+  --shu: #e0685e;          /* コーラル（メインの差し色） */
+  --pink: #f4b6c2; --pink-soft: #fde6eb;
+  --east: #e0685e;
+  --west: #3a86c8;
   --cr: #b4472c; --en: #c27a2c; --vu: #a8922b; --nt: #6d8a59; --lc: #8a887e;
   --serif: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif;
   --sans: "Zen Kaku Gothic New", -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
@@ -22,14 +23,14 @@
   --top-h: 56px;
   --r: 8px;
   /* マップ */
-  --m-park: #e7ebe0; --m-park-edge: #c9d3bd; --m-path: #fbfaf6; --m-path-edge: #ddd6c6;
-  --m-water: #d6e3ea; --m-water-edge: #b9ccd8; --m-tree: #d3dcc9; --m-encl: #fbf8f1;
+  --m-park: #e9f1e1; --m-park-edge: #c5d8b6; --m-path: #fbfaf6; --m-path-edge: #ddd6c6;
+  --m-water: #d3e8f5; --m-water-edge: #aacde6; --m-tree: #cfe2c2; --m-encl: #fffdfb;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --paper: #151613; --surface: #1d1f1b; --ink: #ecebe4; --ink-2: #c3c2b9; --mute: #8f8e85;
-    --line: #2d2f2a; --line-2: #3a3d36; --forest: #9cc3ae; --forest-soft: #22302a;
-    --shu: #e0876c; --east: #e0876c; --west: #8fb0d3;
+    --line: #2d2f2a; --line-2: #3a3d36; --forest: #6fd0b0; --forest-soft: #1f332c;
+    --shu: #f08a80; --east: #f08a80; --west: #7fb6e6; --pink: #b85d74; --pink-soft: #3a2429;
     --m-park: #1f2620; --m-park-edge: #314034; --m-path: #3a3f38; --m-path-edge: #2b2f29;
     --m-water: #1c2a33; --m-water-edge: #2b404d; --m-tree: #2a3a2e; --m-encl: #262922;
   }
@@ -304,3 +305,73 @@ main { position: fixed; top: calc(var(--top-h) + env(safe-area-inset-top)); bott
 .disclaimer-inline a { color: var(--ink-2); }
 .btn.done { background: var(--forest-soft); border-color: var(--forest); color: var(--forest); }
 .gacha-card img { aspect-ratio: 4 / 3; object-position: center 35%; }
+
+
+/* =========================================================
+   カラー強化（パステルのエリアカラー）
+   ========================================================= */
+.eyebrow { color: var(--shu); }
+.tab.active { color: var(--shu); }
+.tab.active::after { background: var(--shu); width: 26px; border-radius: 0 0 3px 3px; height: 3px; }
+.brand h1::after { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--shu); margin-left: 6px; vertical-align: 3px; }
+.progress-mini b { color: var(--shu); }
+.btn.primary { background: var(--shu); border-color: var(--shu); color: #fff; }
+.chip.active { background: var(--shu); border-color: var(--shu); color: #fff; }
+.search:focus-within { border-color: var(--shu); box-shadow: 0 0 0 3px color-mix(in srgb, var(--shu) 18%, transparent); }
+
+/* マップの東園／西園タブ：選択中は淡い色の面 */
+.seg { gap: 8px; padding: 10px 16px; }
+.seg button { border-radius: 99px; padding: 10px 0; }
+.seg button.active::after { display: none; }
+.seg button[data-area="東園"].active { background: color-mix(in srgb, var(--east) 14%, var(--paper)); color: var(--east); }
+.seg button[data-area="西園"].active { background: color-mix(in srgb, var(--west) 14%, var(--paper)); color: var(--west); }
+
+/* エリア一覧：番号を色付きの丸に */
+.zone-row { grid-template-columns: 40px 1fr auto; }
+.zr-num { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; color: var(--c); background: color-mix(in srgb, var(--c) 15%, var(--paper)); }
+.zr-bar { left: 52px; height: 3px; border-radius: 3px; }
+.zr-bar i { border-radius: 3px; }
+.zr-faces img, .zr-faces span { border-color: var(--paper); }
+
+/* エリア詳細の見出しに淡い色 */
+.zone-head { background: color-mix(in srgb, var(--zc, var(--shu)) 10%, var(--paper)); border-bottom-color: color-mix(in srgb, var(--zc, var(--shu)) 30%, var(--line)); }
+.zone-head h2 { color: var(--ink); }
+
+/* カード */
+.card-photo { border-radius: 12px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--zc) 12%, transparent); }
+.card-sub .dot { background: var(--zc); }
+.card.seen .card-photo::after { background: var(--forest); border-radius: 99px; padding: 2px 9px; }
+.fav-btn.on { color: #e85d8a; }
+.fav-btn.on svg { fill: #e85d8a; }
+
+/* 詳細 */
+.d-where { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border-radius: 99px; background: color-mix(in srgb, var(--zc) 14%, var(--surface)); color: color-mix(in srgb, var(--zc) 80%, var(--ink)); letter-spacing: .08em; }
+.d-where span { background: var(--zc); color: #fff; border-radius: 99px; padding: 2px 9px; font-size: 10px; letter-spacing: .1em; }
+.d-sec h3 { border-bottom: 0; padding-bottom: 0; }
+.d-sec h3::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, color-mix(in srgb, var(--shu) 40%, transparent), transparent); align-self: center; }
+.trivia li { background: color-mix(in srgb, var(--pink-soft) 70%, transparent); border: 0; border-radius: 12px; margin-bottom: 10px; padding: 14px 16px 14px 52px; }
+.trivia li::before { left: 16px; color: var(--shu); }
+.d-actions .btn.on-fav { color: #e85d8a; border-color: #e85d8a; background: color-mix(in srgb, #e85d8a 10%, var(--surface)); }
+.d-actions .btn.on-fav svg { fill: #e85d8a; }
+
+/* 記録 */
+.score { margin: 0 16px; padding: 22px 20px 18px; border-radius: 16px; background: color-mix(in srgb, var(--pink) 30%, var(--surface)); }
+.score b { color: var(--shu); }
+.bar { height: 6px; border-radius: 6px; margin: 14px 16px 0; overflow: hidden; }
+.bar .fill { background: var(--shu); border-radius: 6px; }
+.ab-track { height: 4px; border-radius: 4px; overflow: hidden; }
+.ab-track i { border-radius: 4px; }
+.seal.got .seal-mark { color: var(--sc); border-color: var(--sc); background: color-mix(in srgb, var(--sc) 12%, var(--surface)); }
+.seal.got b { color: var(--ink); }
+
+/* 豆知識 */
+.gacha-card { border: 0; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--zc, var(--shu)) 35%, transparent); background: color-mix(in srgb, var(--zc, var(--shu)) 6%, var(--surface)); }
+.gacha-who { color: color-mix(in srgb, var(--zc, var(--shu)) 75%, var(--ink)); }
+.quiz .q b { color: var(--shu); }
+.quiz .opt { border-radius: 12px; }
+.quiz .opt.correct { background: var(--forest); border-color: var(--forest); }
+
+/* トースト */
+.toast { background: var(--shu); color: #fff; }
+.trivia li { background: color-mix(in srgb, var(--zc, var(--shu)) 9%, var(--surface)); }
+.trivia li::before { color: color-mix(in srgb, var(--zc, var(--shu)) 85%, var(--ink)); }

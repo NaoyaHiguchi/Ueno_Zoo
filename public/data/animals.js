@@ -131,7 +131,14 @@ window.ANIMALS = [
   "food": "野草、野菜、種子、果実",
   "size": "全長：30～33cm 翼長：オス17.3～18cm、メス15.9～17.1cm 尾長：11.8～14.6cm 嘴峰長：1…",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/eurasian-collared-dove/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/eurasian-collared-dove/index.html",
+  "img": "img/eurasian-collared-dove.jpg",
+  "credit": {
+   "artist": "stevem4560",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:2022-04-06_Streptopelia_decaocto,_Plovdiv,_Bulgaria_1.jpg"
+  }
  },
  {
   "id": "japanese-serow",
@@ -607,7 +614,14 @@ window.ANIMALS = [
   "food": "主に葉、茎、草の根、雑草",
   "size": "頭胴長：30～38cm 尾長：8～10cm 体重：オス850～1675g、メス705～1050g",
   "pause": true,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/black-tailed-prairie-dog/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/black-tailed-prairie-dog/index.html",
+  "img": "img/black-tailed-prairie-dog.jpg",
+  "credit": {
+   "artist": "Photos of Japan",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Cynomys_ludovicianus_huddling_together_at_Uminonakamichi.jpg"
+  }
  },
  {
   "id": "collared-peccary",
@@ -825,7 +839,14 @@ window.ANIMALS = [
   "food": "植物の根や茎、昆虫、カタツムリ、エビ、魚、小型の鳥類や齧歯類",
   "size": "全長：約115〜125cm 体重：約5〜7kg（成鳥）",
   "pause": true,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/black-necked-crane/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/black-necked-crane/index.html",
+  "img": "img/black-necked-crane.jpg",
+  "credit": {
+   "artist": "Lorie Shaull",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Black-necked_crane_and_The_International_Crane_Foundation_in_Baraboo,_Wisconsin.jpg"
+  }
  },
  {
   "id": "red-crowned-crane",
@@ -1216,7 +1237,14 @@ window.ANIMALS = [
   "food": "タケの葉、果実、鳥の卵、昆虫など",
   "size": "頭胴長：約60cm 尾長：約50cm 体重：4～7kg",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/styans-red-panda/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/styans-red-panda/index.html",
+  "img": "img/styans-red-panda.jpg",
+  "credit": {
+   "artist": "Christian Mehlführer, User:Chmehl. Edit by Böhringer",
+   "license": "CC BY 2.5",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+   "page": "https://commons.wikimedia.org/wiki/File:MC_Kleiner_Panda.jpg"
+  }
  },
  {
   "id": "aye-aye",
@@ -1294,7 +1322,14 @@ window.ANIMALS = [
   "food": "果実、花、葉、虫など",
   "size": "頭胴長：50～55cm 尾長：60～65cm 体重：3500g前後",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/black-and-white-ruffed-lemur/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/black-and-white-ruffed-lemur/index.html",
+  "img": "img/black-and-white-ruffed-lemur.jpg",
+  "credit": {
+   "artist": "Chensiyuan",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:1_black_and_white_ruffed_lemur.jpg"
+  }
  },
  {
   "id": "radiated-tortoise",
@@ -1429,7 +1464,14 @@ window.ANIMALS = [
   "food": "小魚、甲殻類、昆虫、ときには小型の両生類、小動物",
   "size": "全長：60～90cm",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/asian-arowana/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/asian-arowana/index.html",
+  "img": "img/asian-arowana.jpg",
+  "credit": {
+   "artist": "Marcel Burkhard",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Arowana.jpg"
+  }
  },
  {
   "id": "eastern-japanese-common-toad",
@@ -1621,7 +1663,14 @@ window.ANIMALS = [
   "food": "ウチワサボテンや草木などの植物",
   "size": "甲らの長さ：1〜1.3ｍ 体重：最大で270kg",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/galapagos-tortoise/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/galapagos-tortoise/index.html",
+  "img": "img/galapagos-tortoise.jpg",
+  "credit": {
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Gal%C3%A1pagos_tortoise_(Chelonoidis_nigra)_Santa_Cruz.jpg"
+  }
  },
  {
   "id": "tokyo-daruma-pond-frog",
@@ -1726,7 +1775,14 @@ window.ANIMALS = [
   "food": "幼生：藻類、デトリタス、動物の死骸など雑食 変態後：クモ、昆虫類などの動物食",
   "size": "体長：オス2.2〜3.9cm 、メス2.6〜4.5cm",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/japanese-tree-frog/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/japanese-tree-frog/index.html",
+  "img": "img/japanese-tree-frog.jpg",
+  "credit": {
+   "artist": "Warehadokuro",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Japanese_tree_frog_(Hyla_japonica),_green.jpg"
+  }
  },
  {
   "id": "japanese-pond-turtle",
@@ -1831,7 +1887,14 @@ window.ANIMALS = [
   "food": "昆虫やクモ",
   "size": "全長：16～22cm 頭胴長：4.5～6cm 尾長：11.5～16cm",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/miyako-grass-lizard/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/miyako-grass-lizard/index.html",
+  "img": "img/miyako-grass-lizard.jpg",
+  "credit": {
+   "artist": "Wang J, Lyu Z-T, Yang C-Y, Li Y-L, Wang Y-Y (2019) A new species of the genus Ta",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Takydromus_(10.3897-zookeys.871.35947)_Figure_4.jpg"
+  }
  },
  {
   "id": "european-glass-lizard",
@@ -1936,7 +1999,14 @@ window.ANIMALS = [
   "food": "おもに様々な植物の果実、葉などほかの植物体",
   "size": "前腕長120～145mm 頭胴長190～250mm 体重320～530g",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/ryukyu-flying-fox/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/ryukyu-flying-fox/index.html",
+  "img": "img/ryukyu-flying-fox.jpg",
+  "credit": {
+   "artist": "KCZooFan",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Ryukyu_Flying_Fox.jpg"
+  }
  },
  {
   "id": "cape-hyrax",
@@ -2186,7 +2256,14 @@ window.ANIMALS = [
   "food": "樹木、つる植物、着生植物の果実、新葉、葉芽、花蜜、樹液、昆虫、カエル、トカゲ",
   "size": "頭胴長：21〜26cm 尾長：33〜40cm 体重：400～420g",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/cotton-top-tamarin/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/cotton-top-tamarin/index.html",
+  "img": "img/cotton-top-tamarin.jpg",
+  "credit": {
+   "artist": "NasserHalaweh",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Callitrichidae_Saguinus_oedipus_4.jpg"
+  }
  },
  {
   "id": "south-american-tapir",

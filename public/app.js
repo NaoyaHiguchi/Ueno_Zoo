@@ -9,6 +9,15 @@
     NT: ["準絶滅危惧", "var(--nt)"], LC: ["低懸念", "var(--lc)"], DD: ["情報不足", "var(--lc)"], DOM: ["家畜・飼育品種", "var(--lc)"]
   };
   const AREA_VAR = { "東園": "var(--east)", "西園": "var(--west)" };
+  // エリアごとのテーマカラー（パステルの濃い側。淡い色は CSS の color-mix で作る）
+  const PAL = { coral: "#e0685e", peach: "#e5873f", lavender: "#8a72d4", butter: "#c39417", rose: "#d65f8c",
+    mint: "#2a9a7a", sage: "#5d9a4f", sky: "#3a86c8", indigo: "#5a66cc" };
+  const ZC = {
+    nihon: PAL.coral, kiji: PAL.peach, zou: PAL.lavender, prairie: PAL.butter, kuma: PAL.rose, tsuru: PAL.mint, gorilla: PAL.sage, polar: PAL.sky,
+    panda: PAL.rose, aiai: PAL.lavender, ryosei: PAL.mint, shoju: PAL.butter, yoru: PAL.indigo, africa: PAL.peach, tori_w: PAL.sky, step: PAL.coral
+  };
+  const zc = id => ZC[id] || "#888";
+  const SEAL_COLORS = [PAL.coral, PAL.peach, PAL.butter, PAL.mint, PAL.sky, PAL.lavender, PAL.rose, PAL.sage, PAL.indigo];
   const AREA_EN = { "東園": "EAST", "西園": "WEST" };
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
@@ -83,7 +92,7 @@
       const withImg = list.filter(a => a.img);
       const faces = withImg.slice(0, 5).map(a => `<img src="${a.img}" alt="" loading="lazy" class="${isSeen(a.id) ? "seen" : ""}">`).join("");
       const more = list.length - Math.min(5, withImg.length);
-      return `<li class="zone-row" data-zone="${z.id}" style="--c:${AREA_VAR[z.area]}">
+      return `<li class="zone-row" data-zone="${z.id}" style="--c:${zc(z.id)}">
         <div class="zr-num">${pad(i + 1)}</div>
         <div><div class="zr-name">${esc(z.name)}</div><div class="zr-faces">${faces}${more > 0 ? `<span>+${more}</span>` : ""}</div></div>
         <div class="zr-count"><b>${n}</b><small> / ${list.length}</small>${done ? '<span class="done">COMPLETE</span>' : ""}</div>
@@ -113,10 +122,10 @@
       const [x, y, w, h] = Z.box;
       const list = animalsOf(z.id), n = list.filter(a => isSeen(a.id)).length, done = n === list.length;
       const label = (window.MAP_LABEL || {})[z.id] || z.name;
-      const c = done ? "var(--forest)" : col;
+      const c = done ? "var(--forest)" : zc(z.id);
       svg += `<g class="m-zone ${done ? "done" : ""}" data-zone="${z.id}" tabindex="0" role="button" aria-label="${esc(z.name)}">
-        <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" class="m-encl"/>
-        <text x="${x + w / 2}" y="${y + h / 2 + 3.5}" text-anchor="middle" class="m-count">${n}/${list.length}</text>
+        <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" class="m-encl" style="fill:color-mix(in srgb, ${c} 20%, var(--m-encl));stroke:${c}"/>
+        <text x="${x + w / 2}" y="${y + h / 2 + 3.5}" text-anchor="middle" class="m-count" style="fill:${c}">${n}/${list.length}</text>
         <rect x="${x + 5}" y="${y + h - 5}" width="${w - 10}" height="2" class="m-bar-bg"/>
         <rect x="${x + 5}" y="${y + h - 5}" width="${(w - 10) * n / list.length}" height="2" style="fill:${c};stroke:none"/>
         <circle cx="${x}" cy="${y}" r="9.5" class="m-badge" style="fill:${c}"/>
@@ -139,6 +148,7 @@
 
   function renderZone() {
     const z = ZONE[curZone], list = animalsOf(z.id), n = list.filter(a => isSeen(a.id)).length;
+    $("#zoneDetail").style.setProperty("--zc", zc(z.id));
     $("#zoneTitle").innerHTML = `<span class="area-label" style="color:${AREA_VAR[z.area]}">${z.area} ${AREA_EN[z.area]}</span>${esc(z.name)}`;
     $("#zoneProgress").textContent = `見た ${n} / ${list.length}`;
     $("#zoneAnimals").innerHTML = list.map(cardHTML).join("");
@@ -186,7 +196,7 @@
   }
   function cardHTML(a) {
     const z = ZONE[a.zone];
-    return `<li class="card ${isSeen(a.id) ? "seen" : ""}" data-id="${a.id}">
+    return `<li class="card ${isSeen(a.id) ? "seen" : ""}" data-id="${a.id}" style="--zc:${zc(a.zone)}">
       <div class="card-photo">
         ${a.img ? `<img src="${a.img}" alt="" loading="lazy">` : `<div class="card-ph">${esc(short(a.name).slice(0, 1))}</div>`}
         <button class="seen-btn" data-act="seen" aria-label="${isSeen(a.id) ? "見たを取り消す" : "見た"}">${ICON.check}</button>
@@ -196,7 +206,7 @@
           <div class="card-name">${esc(a.name)}${a.pause ? '<span class="pause-mini">休止中</span>' : ""}</div>
           <button class="fav-btn ${store.fav[a.id] ? "on" : ""}" data-act="fav" aria-label="見たい">${ICON.star}</button>
         </div>
-        <div class="card-sub"><span class="dot" style="background:${AREA_VAR[z.area]}"></span>${esc(z.name)}</div>
+        <div class="card-sub"><span class="dot"></span>${esc(z.name)}</div>
       </div>
     </li>`;
   }
@@ -238,10 +248,11 @@
     const z = ZONE[a.zone];
     const st = STATUS[a.status];
     const seenAt = store.seen[a.id] ? new Date(store.seen[a.id]) : null;
+    $(".sheet-body").style.setProperty("--zc", zc(a.zone));
     $("#sheetContent").innerHTML = `
       ${a.img ? `<figure class="d-photo"><img src="${a.img}" alt="${esc(a.name)}"><details class="credit"><summary aria-label="写真の情報">i</summary><div>Photo: ${esc(a.credit.artist)} / <a href="${a.credit.page}" target="_blank" rel="noopener">${esc(a.credit.license)}</a>（Wikimedia Commons）</div></details></figure>` : `<div class="d-photo none"></div>`}
       <div class="d-body">
-        <div class="d-where"><span class="dot" style="background:${AREA_VAR[z.area]}"></span>${z.area}　${esc(z.name)}</div>
+        <div class="d-where" style="--zc:${zc(z.id)}"><span>${z.area}</span>${esc(z.name)}</div>
         <h2 class="d-name">${esc(a.name)}</h2>
         <div class="d-en">${esc(a.en)}${a.sci && /^[A-Z]/.test(a.sci) ? ` ・ <i>${esc(a.sci)}</i>` : ""}</div>
         <div class="d-tags">
@@ -310,7 +321,7 @@
       const all = ANIMALS.filter(a => ZONE[a.zone].area === area), n = all.filter(a => store.seen[a.id]).length;
       return `<div><div class="ab-label"><span>${area}</span><span><b>${n}</b> / ${all.length}</span></div><div class="ab-track"><i style="width:${n / all.length * 100}%;background:${AREA_VAR[area]}"></i></div></div>`;
     }).join("");
-    $("#badges").innerHTML = BADGES.map(b => `<div class="seal ${b.test(s) ? "got" : ""}"><div class="seal-mark">${b.icon}</div><b>${b.name}</b><small>${b.desc}</small></div>`).join("");
+    $("#badges").innerHTML = BADGES.map((b, i) => `<div class="seal ${b.test(s) ? "got" : ""}" style="--sc:${SEAL_COLORS[i % SEAL_COLORS.length]}"><div class="seal-mark">${b.icon}</div><b>${b.name}</b><small>${b.desc}</small></div>`).join("");
     const tl = s.map(id => [id, store.seen[id]]).sort((a, b) => b[1] - a[1]);
     $("#timeline").innerHTML = tl.length ? tl.map(([id, t]) => {
       const a = BY_ID[id], d = new Date(t);
@@ -338,6 +349,7 @@
     const { a, t } = ALL_TRIVIA[Math.floor(Math.random() * ALL_TRIVIA.length)];
     const z = ZONE[a.zone];
     const card = $("#gachaCard");
+    card.style.setProperty("--zc", zc(a.zone));
     card.innerHTML = `${a.img ? `<img src="${a.img}" alt="">` : ""}<div class="gacha-body"><div class="gacha-who">${esc(a.name)}</div><div class="gacha-where">${z.area}・${esc(z.name)}</div><p class="gacha-text">${esc(t)}</p></div>`;
     card.classList.remove("pop"); void card.offsetWidth; card.classList.add("pop");
     card.onclick = () => openDetail(a.id);

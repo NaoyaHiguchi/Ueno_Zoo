@@ -1,0 +1,12 @@
+{
+  "name": "上野どうぶつ図鑑マップ",
+  "short_name": "上野図鑑",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f4ee",
+  "theme_color": "#2f7d4f",
+  "lang": "ja",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

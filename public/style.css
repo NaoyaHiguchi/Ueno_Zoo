@@ -184,3 +184,20 @@ main { position: fixed; top: calc(var(--top-h) + env(safe-area-inset-top)); bott
 .gacha-img { width: 100%; max-height: 200px; object-fit: cover; border-radius: 12px; }
 .d-photo img { object-position: center 30%; }
 .sheet-close { z-index: 2; width: 36px; height: 36px; border-radius: 50%; background: rgba(0,0,0,.45) !important; color: #fff !important; font-size: 22px !important; line-height: 1; }
+
+/* 詳細画面の読みやすさ調整 */
+.sheet-body { max-height: 92vh; }
+.d-name { font-size: 24px; }
+.d-en { font-size: 14px; }
+.d-tags .tag { font-size: 13px; padding: 3px 9px; }
+.d-sec { margin-top: 22px; }
+.d-sec h3 { font-size: 17px; margin: 0 0 8px; }
+.d-sec p { font-size: 17px; line-height: 1.85; letter-spacing: .02em; }
+.d-sec ul { font-size: 17px; line-height: 1.8; letter-spacing: .02em; padding-left: 0; list-style: none; }
+.d-sec ul li { position: relative; padding: 10px 12px 10px 32px; margin-bottom: 8px; background: var(--bg); border-radius: 12px; }
+.d-sec ul li::before { content: "💡"; position: absolute; left: 9px; top: 10px; font-size: 15px; }
+.facts { font-size: 15px; line-height: 1.7; gap: 6px 14px; }
+.official { font-size: 15px; }
+.d-memo { font-size: 16px; }
+.d-sec ul li { padding: 10px 14px; border-left: 4px solid var(--accent); }
+.d-sec ul li::before { content: none; }

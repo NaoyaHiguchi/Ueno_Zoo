@@ -83,10 +83,9 @@
       const [x, y, w, h] = Z.box;
       const list = animalsOf(z.id), n = list.filter(a => isSeen(a.id)).length, done = n === list.length;
       const label = (window.MAP_LABEL || {})[z.id] || z.name;
-      const em = Z.emoji.join("");
       svg += `<g class="m-zone ${done ? "done" : ""}" data-zone="${z.id}" tabindex="0" role="button" aria-label="${esc(z.name)}">
         <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" class="m-encl" style="stroke:${done ? "#2f7d4f" : col}"/>
-        <text x="${x + w / 2}" y="${y + h / 2 + 6}" text-anchor="middle" class="m-emoji">${em}</text>
+        <text x="${x + w / 2}" y="${y + h / 2 + 3}" text-anchor="middle" class="m-count">${n}/${list.length}</text>
         <rect x="${x + 6}" y="${y + h - 3}" width="${w - 12}" height="4" rx="2" class="m-bar-bg"/>
         <rect x="${x + 6}" y="${y + h - 3}" width="${(w - 12) * n / list.length}" height="4" rx="2" fill="${done ? "#2f7d4f" : col}"/>
         <circle cx="${x}" cy="${y}" r="10" fill="${done ? "#2f7d4f" : col}" class="m-badge"/>

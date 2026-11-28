@@ -251,3 +251,5 @@ main { position: fixed; top: calc(var(--top-h) + env(safe-area-inset-top)); bott
   .m-gate { fill: #e0cfa8; stroke: rgba(0,0,0,.7); }
   .m-small { fill: #9fb0a6; }
 }
+.m-count { font-size: 11px; font-weight: 800; fill: var(--sub); pointer-events: none; }
+.m-zone.done .m-count { fill: #2f7d4f; }

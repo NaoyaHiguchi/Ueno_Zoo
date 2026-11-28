@@ -1,4 +1,4 @@
-// 上野動物園「生き物図鑑」掲載種（展示エリア・分布などの事実は公式サイトより。説明文と豆知識は独自に作成）
+// 上野動物園「生き物図鑑」掲載種（展示エリア・分布などの事実は公式サイトより。説明文と豆知識は独自に作成。写真は Wikimedia Commons の自由ライセンス画像）
 window.ANIMALS = [
  {
   "id": "japanese-scops-owl",
@@ -19,7 +19,14 @@ window.ANIMALS = [
   "food": "ネズミや鳥、トカゲ、昆虫などの小動物",
   "size": "全長：25cm",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/japanese-scops-owl/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/japanese-scops-owl/index.html",
+  "img": "img/japanese-scops-owl.jpg",
+  "credit": {
+   "artist": "Amateras7777",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%E3%83%AA%E3%83%A5%E3%82%A6%E3%82%AD%E3%83%A5%E3%82%A6%E3%82%AA%E3%82%AA%E3%82%B3%E3%83%8E%E3%83%8F%E3%82%BA%E3%82%AF.jpg"
+  }
  },
  {
   "id": "japanese-wood-pigeon",
@@ -40,7 +47,14 @@ window.ANIMALS = [
   "food": "植物の種子、芽、果実",
   "size": "全長：37～43.5cm 翼開長：213～246cm 体重：約450g",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/japanese-wood-pigeon/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/japanese-wood-pigeon/index.html",
+  "img": "img/japanese-wood-pigeon.jpg",
+  "credit": {
+   "artist": "Totti",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Columba_janthina_nitens_inokashira_1.jpg"
+  }
  },
  {
   "id": "chinese-bamboo-partridge",
@@ -61,7 +75,14 @@ window.ANIMALS = [
   "food": "草木の葉、種子、昆虫類、クモ類",
   "size": "全長：31cm 体重：200～342g",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/chinese-bamboo-partridge/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/chinese-bamboo-partridge/index.html",
+  "img": "img/chinese-bamboo-partridge.jpg",
+  "credit": {
+   "artist": "Sun Jiao (Interaccoonale)",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Bambusicola_thoracicus_Wuhan.jpg"
+  }
  },
  {
   "id": "bewicks-swan",
@@ -82,7 +103,14 @@ window.ANIMALS = [
   "food": "草、水草",
   "size": "全長：120～150cm 体重：4.3kg～9.6kg",
   "pause": true,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/bewicks-swan/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/bewicks-swan/index.html",
+  "img": "img/bewicks-swan.jpg",
+  "credit": {
+   "artist": "Maga-chan",
+   "license": "CC BY-SA 2.5",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+   "page": "https://commons.wikimedia.org/wiki/File:Cygnus_bewickii_01.jpg"
+  }
  },
  {
   "id": "eurasian-collared-dove",
@@ -124,7 +152,14 @@ window.ANIMALS = [
   "food": "木の葉や皮、芽、枝や草",
   "size": "頭胴長：1〜1.2m",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/japanese-serow/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/japanese-serow/index.html",
+  "img": "img/japanese-serow.jpg",
+  "credit": {
+   "artist": "Kei hashi",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Nihonkamoshika-akita.JPG"
+  }
  },
  {
   "id": "japanese-squirrel",
@@ -145,7 +180,14 @@ window.ANIMALS = [
   "food": "クルミなどの堅果や種子、果実、キノコ、昆虫などの小動物",
   "size": "頭胴長：約20cm 尾長：約15cm",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/japanese-squirrel/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/japanese-squirrel/index.html",
+  "img": "img/japanese-squirrel.jpg",
+  "credit": {
+   "artist": "Ma2bara",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Japanese_Squirrel_edit2.jpg"
+  }
  },
  {
   "id": "rock-ptarmigan",
@@ -166,7 +208,14 @@ window.ANIMALS = [
   "food": "植物の葉、芽、花、実、種子、昆虫など",
   "size": "全長：約37cm",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/rock-ptarmigan/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/rock-ptarmigan/index.html",
+  "img": "img/rock-ptarmigan.jpg",
+  "credit": {
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Rock_ptarmigan_(Lagopus_muta_islandorum)_female_breeding_Botnsvatn.jpg"
+  }
  },
  {
   "id": "lidths-jay",
@@ -187,7 +236,14 @@ window.ANIMALS = [
   "food": "雑食性でドングリ、果物、昆虫、両性爬虫類、小型の哺乳類など",
   "size": "全長：約38cm 体重：約170～200g",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/lidths-jay/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/lidths-jay/index.html",
+  "img": "img/lidths-jay.jpg",
+  "credit": {
+   "artist": "★Kumiko★",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Garrulus_lidthi_(32115610432).jpg"
+  }
  },
  {
   "id": "stellers-sea-eagle",
@@ -208,7 +264,14 @@ window.ANIMALS = [
   "food": "サケやマスなどの大型魚類や弱った魚、鳥類など",
   "size": "全長：オス88cm、メス102cm 翼長：オス56〜65cm、メス60〜65cm 翼開張：220〜250cm",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/stellers-sea-eagle/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/stellers-sea-eagle/index.html",
+  "img": "img/stellers-sea-eagle.jpg",
+  "credit": {
+   "artist": "Michael Pinczolits",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Haliaeetus_pelagicus_(Rausu,_Japan).jpg"
+  }
  },
  {
   "id": "red-headed-wood-pigeon",
@@ -229,7 +292,14 @@ window.ANIMALS = [
   "food": "植物の種子、芽、果実",
   "size": "全長：37～43.5cm 翼開長：213～246cm 体重：約450g",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/red-headed-wood-pigeon/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/red-headed-wood-pigeon/index.html",
+  "img": "img/red-headed-wood-pigeon.jpg",
+  "credit": {
+   "artist": "Totti",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Columba_janthina_nitens_inokashira_1.jpg"
+  }
  },
  {
   "id": "mountain-hawk-eagle",
@@ -250,7 +320,14 @@ window.ANIMALS = [
   "food": "小・中型哺乳類、鳥類",
   "size": "全長：67～86cm 翼開長：130～165cm 体重：1.8～3.5kg",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/mountain-hawk-eagle/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/mountain-hawk-eagle/index.html",
+  "img": "img/mountain-hawk-eagle.jpg",
+  "credit": {
+   "artist": "Dibyendu Ash",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Mountain_Hawk_Eagle_Mahananda_WLS_West_Bengal_India_07.12.2015.jpg"
+  }
  },
  {
   "id": "african-white-backed-vulture",
@@ -272,7 +349,14 @@ window.ANIMALS = [
   "food": "大型動物の死体の肉や骨の軟部組織",
   "size": "全長：78〜90cm 体重：5.5kg",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/african-white-backed-vulture/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/african-white-backed-vulture/index.html",
+  "img": "img/african-white-backed-vulture.jpg",
+  "credit": {
+   "artist": "Yathin sk",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:2012-white-backed-vulture.jpg"
+  }
  },
  {
   "id": "andean-condor",
@@ -293,7 +377,14 @@ window.ANIMALS = [
   "food": "動物の死体の肉や骨",
   "size": "全長：約1.1m 翼開長：約3.2ｍ 体重：7.7〜15kg、メスよりもオスが大型",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/andean-condor/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/andean-condor/index.html",
+  "img": "img/andean-condor.jpg",
+  "credit": {
+   "artist": "Greg Hume",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:AndeanCondorMale.jpg"
+  }
  },
  {
   "id": "snowy-owl",
@@ -314,7 +405,14 @@ window.ANIMALS = [
   "food": "主にレミングやネズミ類",
   "size": "全長：55～70cm 体重：1.8～2.3kg",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/snowy-owl/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/snowy-owl/index.html",
+  "img": "img/snowy-owl.jpg",
+  "credit": {
+   "artist": "Chuck Homler d/b/a Focus On Wildlife",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:SnowyOwlAmericanBlackDuck.jpg"
+  }
  },
  {
   "id": "palawan-peacock-pheasant",
@@ -335,7 +433,14 @@ window.ANIMALS = [
   "food": "果実・種子・昆虫など",
   "size": "全長：オス約50cm、メス約40cm",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/palawan-peacock-pheasant/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/palawan-peacock-pheasant/index.html",
+  "img": "img/palawan-peacock-pheasant.jpg",
+  "credit": {
+   "artist": "User:Dante Alighieri",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Palawan_Peacock_Pheasant_-_male.jpg"
+  }
  },
  {
   "id": "ural-owl",
@@ -356,7 +461,14 @@ window.ANIMALS = [
   "food": "ネズミや鳥、昆虫など",
   "size": "全長：約50cm",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/ural-owl/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/ural-owl/index.html",
+  "img": "img/ural-owl.jpg",
+  "credit": {
+   "artist": "Jyrki Salmi from Finland",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Strix_uralensis,_Kotka,_Finland_1.jpg"
+  }
  },
  {
   "id": "eurasian-otter",
@@ -378,7 +490,14 @@ window.ANIMALS = [
   "food": "魚類(10～30cm程度)、ザリガニやカエル、水辺の小型哺乳類・鳥類",
   "size": "頭胴長：57～70cm 尾長：35～40cm 肩高：約30cm 体重：4.1～16kg",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/eurasian-otter/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/eurasian-otter/index.html",
+  "img": "img/eurasian-otter.jpg",
+  "credit": {
+   "artist": "Bernard Landgraf",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Fischotter,_Lutra_Lutra.JPG"
+  }
  },
  {
   "id": "asian-elephant",
@@ -400,7 +519,14 @@ window.ANIMALS = [
   "food": "樹皮や葉、枝や草などの粗食（ネ科、ヤシ科、マメ科、ボダイジュ目などの樹木、樹皮、果実、根、草、蔓など)",
   "size": "額からおしりまでの長さ：オス3.5～4.5m、メス3.0～4.0cm 鼻の長さ：約2m 肩高：オス2.5～3.3m（最高…",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/asian-elephant/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/asian-elephant/index.html",
+  "img": "img/asian-elephant.jpg",
+  "credit": {
+   "artist": "Yathin S Krishnappa",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Elephas_maximus_(Bandipur).jpg"
+  }
  },
  {
   "id": "white-mantled-black-colobus",
@@ -421,7 +547,14 @@ window.ANIMALS = [
   "food": "葉食であるが、種子・芽・若枝・未成熟の果実",
   "size": "頭胴長：約58～62cm 尾長：約67～69cm 体重：約9.2～13.5kg",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/white-mantled-black-colobus/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/white-mantled-black-colobus/index.html",
+  "img": "img/white-mantled-black-colobus.jpg",
+  "credit": {
+   "artist": "Tuxyso",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Mantelaffe-mit-Baby-Zoo-Muenster.jpg"
+  }
  },
  {
   "id": "american-bison",
@@ -442,7 +575,14 @@ window.ANIMALS = [
   "food": "草",
   "size": "頭胴長：380cm 尾長：90cm 体重：オス約800kg、メス約540kg",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/american-bison/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/american-bison/index.html",
+  "img": "img/american-bison.jpg",
+  "credit": {
+   "artist": "Jack Dykinga",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "page": "https://commons.wikimedia.org/wiki/File:American_bison_k5680-1.jpg"
+  }
  },
  {
   "id": "black-tailed-prairie-dog",
@@ -485,7 +625,14 @@ window.ANIMALS = [
   "food": "植物の根、種子、果実、昆虫、無脊椎動物",
   "size": "頭胴長：80～98cm 肩高：30～40cm 尾長：3.5～4.5cm 体重：17～25kg",
   "pause": true,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/collared-peccary/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/collared-peccary/index.html",
+  "img": "img/collared-peccary.jpg",
+  "credit": {
+   "artist": "Carlos Delgado",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Pecari_tajacu_-_02.jpg"
+  }
  },
  {
   "id": "black-handed-spider-monkey",
@@ -507,7 +654,14 @@ window.ANIMALS = [
   "food": "主に果実を食べるが、花、気根、種子、芽、卵、蜂蜜、樹皮、昆虫、ヤシの実も食べる",
   "size": "頭胴長：オス39～63cm、メス31～45cm 体重：オス7.4～9kg、メス6～8kg 尾長：オス70～86cm、メス…",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/black-handed-spider-monkey/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/black-handed-spider-monkey/index.html",
+  "img": "img/black-handed-spider-monkey.jpg",
+  "credit": {
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Geoffroy%27s_spider_monkey_(Ateles_geoffroyi_yucatanensis)_male_Peten.jpg"
+  }
  },
  {
   "id": "japanese-macaque",
@@ -528,7 +682,14 @@ window.ANIMALS = [
   "food": "主に木本植物の果実。他にもドングリなどの堅果実や種子、木本の若葉や花、キノコ類などや、木本の成熟葉、草本の茎、葉、花、種子を食べ、冬季などに…",
   "size": "頭胴長：オス50～60cm、メス48～55cm 体重：オス10～18kg、メス8～16kg 尾長：6～13cm",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/japanese-macaque/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/japanese-macaque/index.html",
+  "img": "img/japanese-macaque.jpg",
+  "credit": {
+   "artist": "Rocktendo &amp; Adam Gman",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Japanese_Snow_Monkey_(Macaque)_Mother_Grooms_Her_Young.jpg"
+  }
  },
  {
   "id": "de-brazzas-monkey",
@@ -549,7 +710,14 @@ window.ANIMALS = [
   "food": "主に果実を食べるが、植物の葉、花、キノコ、甲虫類やシロアリなどの昆虫も採食",
   "size": "頭胴長：40～63.5cm 体重：オス最大7kg、メス約4kg",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/de-brazzas-monkey/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/de-brazzas-monkey/index.html",
+  "img": "img/de-brazzas-monkey.jpg",
+  "credit": {
+   "artist": "su neko",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:De_Brazza%27s_Monkey.jpg"
+  }
  },
  {
   "id": "oriental-small-clawed-otter",
@@ -570,7 +738,14 @@ window.ANIMALS = [
   "food": "カニ、エビ、貝、魚、カエル",
   "size": "頭胴長：41～64cm 尾長：25～35cm 体重：オス約3.5kg、メス約3kg",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/oriental-small-clawed-otter/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/oriental-small-clawed-otter/index.html",
+  "img": "img/oriental-small-clawed-otter.jpg",
+  "credit": {
+   "artist": "fir0002 flagstaffotos [at] gmail.com Canon 20D + Canon 70-200mm f/2.8 L",
+   "license": "GFDL 1.2",
+   "licenseUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
+   "page": "https://commons.wikimedia.org/wiki/File:Otter_-_melbourne_zoo.jpg"
+  }
  },
  {
   "id": "japanese-black-bear",
@@ -591,7 +766,14 @@ window.ANIMALS = [
   "food": "雑食性で果物、木の芽、小型の脊椎動物、無脊椎動物、昆虫、死肉。肉食よりも植物食",
   "size": "頭胴長:1.2～1.8m 尾長：7～11cm 体重：オス110～150kg、メス65〜90kg",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/japanese-black-bear/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/japanese-black-bear/index.html",
+  "img": "img/japanese-black-bear.jpg",
+  "credit": {
+   "artist": "Kabacchi",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Japanese_black_bear_2.jpg"
+  }
  },
  {
   "id": "sacred-ibis",
@@ -613,7 +795,14 @@ window.ANIMALS = [
   "food": "昆虫や甲殻類、両生類、爬虫類、魚類。ときに小型哺乳類や鳥類種子なども食べる。",
   "size": "全長：オス65～89cm 翼開長：112～124cm 体重：1.5kg",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/sacred-ibis/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/sacred-ibis/index.html",
+  "img": "img/sacred-ibis.jpg",
+  "credit": {
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Sacred_ibis_(Threskiornis_aethiopicus).jpg"
+  }
  },
  {
   "id": "black-necked-crane",
@@ -655,7 +844,14 @@ window.ANIMALS = [
   "food": "雑食性で、小型哺乳類（ヤチネズミなど）、鳥類の雛（アオジなど）、両生類（カエルなど）、爬虫類（トカゲなど）、魚類（ドジョウなど）、甲殻類（エ…",
   "size": "全長：オス約137cm、メス約125cm 体重：約6〜11kg（成鳥）",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/red-crowned-crane/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/red-crowned-crane/index.html",
+  "img": "img/red-crowned-crane.jpg",
+  "credit": {
+   "artist": "Alastair Rae from London, United Kingdom",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Grus_japonensis_-Hokkaido,_Japan_-several-8_(1).jpg"
+  }
  },
  {
   "id": "secretarybird",
@@ -676,7 +872,14 @@ window.ANIMALS = [
   "food": "昆虫類、小型げっ歯類、爬虫類、両生類など",
   "size": "全長：125～150cm 体重：3.4～4kg",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/secretarybird/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/secretarybird/index.html",
+  "img": "img/secretarybird.jpg",
+  "credit": {
+   "artist": "Sumeet Moghe",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Secretary_bird_Mara_for_WC.jpg"
+  }
  },
  {
   "id": "northern-bald-ibis",
@@ -697,7 +900,14 @@ window.ANIMALS = [
   "food": "昆虫、クモ類、サソリ、ミミズ、カタツムリ、魚類、両生類、トカゲ、ヘビ、小型齧歯類、小型鳥類、ベリー類、新芽、アオミドロ、水生植物の根茎など",
   "size": "体重：1,100～1,400g",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/northern-bald-ibis/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/northern-bald-ibis/index.html",
+  "img": "img/northern-bald-ibis.jpg",
+  "credit": {
+   "artist": "Len Worthington",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Northern_Bald_Ibis_Geronticus_eremita_(8470600428).jpg"
+  }
  },
  {
   "id": "wattled-crane",
@@ -718,7 +928,14 @@ window.ANIMALS = [
   "food": "植物の茎、種子、昆虫、魚類、小型爬虫類",
   "size": "全長：175cm 体重：オス8.3～8.5kg、メス7.1～7.9kg 翼開長：2.3～2.6m",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/wattled-crane/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/wattled-crane/index.html",
+  "img": "img/wattled-crane.jpg",
+  "credit": {
+   "artist": "http://www.birdphotos.com",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Wattled_Crane_1400.jpg"
+  }
  },
  {
   "id": "edwards-pheasant",
@@ -739,7 +956,14 @@ window.ANIMALS = [
   "food": "種子、果実、花芽、葉などの植物性のもの、またミミズ、ヤスデ、シロアリなどの昆虫類など",
   "size": "全長：オス58～65cm、メス58～65cm 翼長：オス22～24cm、メス21～22cm 尾長：オス24～26cm、メ…",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/edwards-pheasant/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/edwards-pheasant/index.html",
+  "img": "img/edwards-pheasant.jpg",
+  "credit": {
+   "artist": "subhumanfreak (talk)",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Male_edwards%27_pheasant.JPG"
+  }
  },
  {
   "id": "white-handed-gibbon",
@@ -760,7 +984,14 @@ window.ANIMALS = [
   "food": "果実、木の実、木の葉、昆虫等",
   "size": "頭胴長：45～60cm 体重：5～6kg",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/white-handed-gibbon/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/white-handed-gibbon/index.html",
+  "img": "img/white-handed-gibbon.jpg",
+  "credit": {
+   "artist": "User:MatthiasKabel",
+   "license": "CC BY 2.5",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+   "page": "https://commons.wikimedia.org/wiki/File:Hylobates_lar_pair_of_white_and_black_01.jpg"
+  }
  },
  {
   "id": "sumatran-tiger",
@@ -782,7 +1013,14 @@ window.ANIMALS = [
   "food": "動物食、主にシカやウシのなかま、ブタ、イノシシ",
   "size": "頭胴長：オス2.2～2.55m、メス2.15～2.3m 体重：オス100～140kg、メス75～110kg 頭骨長：オス…",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/sumatran-tiger/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/sumatran-tiger/index.html",
+  "img": "img/sumatran-tiger.jpg",
+  "credit": {
+   "artist": "Hollingsworth, John and Karen, retouched by Zwoenitzer",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Panthera_tigris_tigris.jpg"
+  }
  },
  {
   "id": "western-lowland-gorilla",
@@ -804,7 +1042,14 @@ window.ANIMALS = [
   "food": "主に草食性で、草本類やつる植物を主食とし、葉や茎、樹皮、根、花、果実や昆虫など",
   "size": "身長：1.7m以下 体重：オス140～160kg",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/western-lowland-gorilla/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/western-lowland-gorilla/index.html",
+  "img": "img/western-lowland-gorilla.jpg",
+  "credit": {
+   "artist": "Adrian Pingstone",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Bristol.zoo.western.lowland.gorilla.arp.jpg"
+  }
  },
  {
   "id": "harbor-seal",
@@ -824,7 +1069,14 @@ window.ANIMALS = [
   "food": "魚類、エビなどの甲殻類",
   "size": "頭胴長：オス１60～170cm、メス150～156cm 体重：オス110～120kg、メス80～90g",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/harbor-seal/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/harbor-seal/index.html",
+  "img": "img/harbor-seal.jpg",
+  "credit": {
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Common_seal_(Phoca_vitulina)_2.jpg"
+  }
  },
  {
   "id": "polar-bear",
@@ -846,7 +1098,14 @@ window.ANIMALS = [
   "food": "ワモンアザラシ（特に幼獣）やアゴヒゲアザラシ、他にもシロイルカ、トナカイ、セイウチなど",
   "size": "頭胴長：2.0～2.6m 肩高：160cmまで 尾長：8〜13cm 体重：オス300～800kg、メス150～300kg",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/polar-bear/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/polar-bear/index.html",
+  "img": "img/polar-bear.jpg",
+  "credit": {
+   "artist": "Alan Wilson",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Polar_Bear_-_Alaska_(cropped).jpg"
+  }
  },
  {
   "id": "golden-pheasant",
@@ -867,7 +1126,14 @@ window.ANIMALS = [
   "food": "昆虫や木の芽、種子など",
   "size": "全長：オス100～115cm、メス61～70cm 尾長：オス63～79cm、メス34～37.5cm 翼開長：65～75c…",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/golden-pheasant/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/golden-pheasant/index.html",
+  "img": "img/golden-pheasant.jpg",
+  "credit": {
+   "artist": "This image was produced by me, David Castor (user:dcastor). The pictures I submi",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Fasanhona-1.jpg"
+  }
  },
  {
   "id": "lady-amhersts-pheasant",
@@ -888,7 +1154,14 @@ window.ANIMALS = [
   "food": "昆虫や木の芽、種子など",
   "size": "全長：オス130～173cm、メス66～68cm 尾長：オス83～115cm、メス28～37.cm 翼開長：70～85c…",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/lady-amhersts-pheasant/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/lady-amhersts-pheasant/index.html",
+  "img": "img/lady-amhersts-pheasant.jpg",
+  "credit": {
+   "artist": "Sylfred1977",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Chrysolophus_amherstiae_18092009.jpg"
+  }
  },
  {
   "id": "temmincks-tragopan",
@@ -908,7 +1181,14 @@ window.ANIMALS = [
   "food": "草の種子、低木の木、昆虫",
   "size": "全長：オス64cm、メス58cm 尾長：オス18.5～23cm、メス17.5cm 体重：オス1362g～1447g、メス…",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/temmincks-tragopan/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/temmincks-tragopan/index.html",
+  "img": "img/temmincks-tragopan.jpg",
+  "credit": {
+   "artist": "Doug Janson",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Temminck_Tragopan.jpg"
+  }
  },
  {
   "id": "styans-red-panda",
@@ -951,7 +1231,14 @@ window.ANIMALS = [
   "food": "種子、昆虫の幼虫、果実、花、蜜などを採食する雑食性",
   "size": "頭胴長：50〜60cm 体重：オス2.6kg、メス2.4kg",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/aye-aye/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/aye-aye/index.html",
+  "img": "img/aye-aye.jpg",
+  "credit": {
+   "artist": "nomis-simon",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Wild_aye_aye.jpg"
+  }
  },
  {
   "id": "black-lemur",
@@ -972,7 +1259,14 @@ window.ANIMALS = [
   "food": "果実、花、葉など",
   "size": "頭胴長：38～45cm 尾長：51～64cm 体重：2～2.9kg",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/black-lemur/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/black-lemur/index.html",
+  "img": "img/black-lemur.jpg",
+  "credit": {
+   "artist": "Lebelot",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Maki_Nosy_Komba.JPG"
+  }
  },
  {
   "id": "black-and-white-ruffed-lemur",
@@ -1014,7 +1308,14 @@ window.ANIMALS = [
   "food": "メロンなどの果実や柔らかい葉などの植物",
   "size": "甲らの長さ：約40cm 体重：約13kg",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/radiated-tortoise/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/radiated-tortoise/index.html",
+  "img": "img/radiated-tortoise.jpg",
+  "credit": {
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Radiated_tortoise_(Astrochelys_radiata)_Tsimanampetsotsa.jpg"
+  }
  },
  {
   "id": "ring-tailed-lemur",
@@ -1035,7 +1336,14 @@ window.ANIMALS = [
   "food": "果実、花、葉、小動物など",
   "size": "頭胴長：約42.5cm 尾長：約60cm 体重：2.2〜2.7kg",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/ring-tailed-lemur/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/ring-tailed-lemur/index.html",
+  "img": "img/ring-tailed-lemur.jpg",
+  "credit": {
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Ring-tailed_lemur_(Lemur_catta).jpg"
+  }
  },
  {
   "id": "japanese-ratsnake",
@@ -1056,7 +1364,14 @@ window.ANIMALS = [
   "food": "鳥類やその卵、ネズミなどの小型哺乳類",
   "size": "全長：1～2.5m、最大3ｍほど",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/japanese-ratsnake/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/japanese-ratsnake/index.html",
+  "img": "img/japanese-ratsnake.jpg",
+  "credit": {
+   "artist": "U-ichiro Murakami from Kyoto, JPN",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Elaphe_climacophora_-Kyoto,_Japan-8.jpg"
+  }
  },
  {
   "id": "japanese-newt",
@@ -1078,7 +1393,14 @@ window.ANIMALS = [
   "food": "肉食性で、オタマジャクシや水生昆虫を丸呑みにします。",
   "size": "全長：オス7〜11.5cm、メス8〜14cm 体重：3〜12g",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/japanese-newt/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/japanese-newt/index.html",
+  "img": "img/japanese-newt.jpg",
+  "credit": {
+   "artist": "Wuchthans",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Cynops_pyrrhogaster_sasayamae_female.jpg"
+  }
  },
  {
   "id": "asian-arowana",
@@ -1121,7 +1443,14 @@ window.ANIMALS = [
   "food": "幼生：落ち葉や苔などの植物質 成体：昆虫、ナメクジなど",
   "size": "体長：4～16.5cm",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/eastern-japanese-common-toad/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/eastern-japanese-common-toad/index.html",
+  "img": "img/eastern-japanese-common-toad.jpg",
+  "credit": {
+   "artist": "Yasunori Koide",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Bufo_japonicus_DSCN9873.jpg"
+  }
  },
  {
   "id": "anakatamaimai",
@@ -1142,7 +1471,14 @@ window.ANIMALS = [
   "food": "植物",
   "size": "殻長：13.0mm 殻径：21.0mm",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/anakatamaimai/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/anakatamaimai/index.html",
+  "img": "img/anakatamaimai.jpg",
+  "credit": {
+   "artist": "Angusdavison",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Mandarina_hirasei_from_Hahajima,_Ogasawara_(Bonin)_Islands.jpg"
+  }
  },
  {
   "id": "gila-monster",
@@ -1164,7 +1500,14 @@ window.ANIMALS = [
   "food": "小型哺乳類、鳥、他のトカゲ、カエル、爬虫類や鳥の卵、昆虫、ミミズ、多足類、各種の死体など",
   "size": "全長：50～60cm 体重：0.7～1.3kg",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/gila-monster/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/gila-monster/index.html",
+  "img": "img/gila-monster.jpg",
+  "credit": {
+   "artist": "Blueag9",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Gila_monster2.JPG"
+  }
  },
  {
   "id": "saltwater-crocodile",
@@ -1185,7 +1528,14 @@ window.ANIMALS = [
   "food": "小さな個体は昆虫、カエル、魚類、甲殻類、貝類など、成長すると哺乳類も食べる",
   "size": "全長：オス4.3～4.9m、メス2.5～3m 体重：オス400～550kg、メス80～100kg",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/saltwater-crocodile/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/saltwater-crocodile/index.html",
+  "img": "img/saltwater-crocodile.jpg",
+  "credit": {
+   "artist": "Obtained from Molly Ebersold of the St. Augustine Alligator Farm",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "page": "https://commons.wikimedia.org/wiki/File:SaltwaterCrocodile(%27Maximo%27).jpg"
+  }
  },
  {
   "id": "emerald-tree-boa",
@@ -1206,7 +1556,14 @@ window.ANIMALS = [
   "food": "主に鳥類やネズミ",
   "size": "全長：1.5～2m",
   "pause": true,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/emerald-tree-boa/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/emerald-tree-boa/index.html",
+  "img": "img/emerald-tree-boa.jpg",
+  "credit": {
+   "artist": "Edeag3",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Emerald_Tree_Boa_Head.jpg"
+  }
  },
  {
   "id": "japanese-giant-salamander",
@@ -1228,7 +1585,14 @@ window.ANIMALS = [
   "food": "肉食性で、昆虫や魚など",
   "size": "全長：50～100cm、最大150cm 体重：最大で約35kg",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/japanese-giant-salamander/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/japanese-giant-salamander/index.html",
+  "img": "img/japanese-giant-salamander.jpg",
+  "credit": {
+   "artist": "Salamandra2021",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Japanese_giant_salamander_in_Tottori_Prefecture,_Japan.jpg"
+  }
  },
  {
   "id": "galapagos-tortoise",
@@ -1271,7 +1635,14 @@ window.ANIMALS = [
   "food": "幼生：藻類、デトリタス、動物の死骸など雑食 変態後：クモ、昆虫類などの動物食",
   "size": "体長：オス39～75mm 、メス43～87mm",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/tokyo-daruma-pond-frog/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/tokyo-daruma-pond-frog/index.html",
+  "img": "img/tokyo-daruma-pond-frog.jpg",
+  "credit": {
+   "artist": "Koolah (talk)",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Rana_porosa_porosa.jpg"
+  }
  },
  {
   "id": "tokyo-salamander",
@@ -1292,7 +1663,14 @@ window.ANIMALS = [
   "food": "幼生：動物プランクトンや水生昆虫などの動物食 変態後：クモ、昆虫類、ミミズなどの動物食",
   "size": "全長8〜13cm 体重3〜10g",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/tokyo-salamander/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/tokyo-salamander/index.html",
+  "img": "img/tokyo-salamander.jpg",
+  "credit": {
+   "artist": "Kim, Hyun-tae",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hynobius_tokyoensis_1506036.jpg"
+  }
  },
  {
   "id": "west-african-dwarf-crocodile",
@@ -1313,7 +1691,14 @@ window.ANIMALS = [
   "food": "貝類、甲殻類、魚類、カエルなど",
   "size": "全長：200cm",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/west-african-dwarf-crocodile/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/west-african-dwarf-crocodile/index.html",
+  "img": "img/west-african-dwarf-crocodile.jpg",
+  "credit": {
+   "artist": "Thesupermat",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Crocodile_nain_aquarium_porte_dor%C3%A9e_Paris.JPG"
+  }
  },
  {
   "id": "japanese-tree-frog",
@@ -1357,7 +1742,14 @@ window.ANIMALS = [
   "food": "雑食性で、植物のほか、昆虫やミミズなど",
   "size": "甲らの長さ：8〜21cm",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/japanese-pond-turtle/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/japanese-pond-turtle/index.html",
+  "img": "img/japanese-pond-turtle.jpg",
+  "credit": {
+   "artist": "Totti",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Mauremys_japonica_ishigame.jpg"
+  }
  },
  {
   "id": "burmese-python",
@@ -1378,7 +1770,14 @@ window.ANIMALS = [
   "food": "鳥類、哺乳類（ブタ、シカ、げっ歯類など）、爬虫類",
   "size": "全長：3～5m（最大で7m) 体重：30～60kg（大型個体は90kgを超える）",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/burmese-python/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/burmese-python/index.html",
+  "img": "img/burmese-python.jpg",
+  "credit": {
+   "artist": "Tigerpython",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Brooding_female_Python_molurus_bivittatus.jpg"
+  }
  },
  {
   "id": "false-gharial",
@@ -1398,7 +1797,14 @@ window.ANIMALS = [
   "food": "主に魚類、他に両生類、爬虫類、水鳥、小型哺乳類など",
   "size": "全長：オス3.5～5m、メス3～4m 体重：オス190～210kg、メス85～95kg",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/false-gharial/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/false-gharial/index.html",
+  "img": "img/false-gharial.jpg",
+  "credit": {
+   "artist": "Fritz Geller-Grimm",
+   "license": "CC BY-SA 2.5",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+   "page": "https://commons.wikimedia.org/wiki/File:Tomistoma_schlegelii_fg01.JPG"
+  }
  },
  {
   "id": "miyako-grass-lizard",
@@ -1440,7 +1846,14 @@ window.ANIMALS = [
   "food": "カタツムリ、昆虫、ミミズ、小型脊椎動物などを食べる雑食性",
   "size": "全長：90～135cm（最大150cm） 体重：0.5～1.0kg",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/european-glass-lizard/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/european-glass-lizard/index.html",
+  "img": "img/european-glass-lizard.jpg",
+  "credit": {
+   "artist": "(c) Kudaibergen Amirekul, some rights reserved (CC BY-SA)",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Pseudopus_apodus,_%D0%91%D0%B0%D0%B9%D0%B4%D0%B8%D0%B1%D0%B5%D0%BA%D1%81%D0%BA%D0%B8%D0%B9_%D1%80%D0%B0%D0%B9%D0%BE%D0%BD,_%D0%9A%D0%B0%D0%B7%D0%B0%D1%85%D1%81%D1%82%D0%B0%D0%BD_imported_from_iNaturalist_photo_120013097.jpg"
+  }
  },
  {
   "id": "bonin-flying-fox",
@@ -1461,7 +1874,14 @@ window.ANIMALS = [
   "food": "主に植物の果実や花蜜、葉",
   "size": "頭胴長：20～25cm 前腕長：13～15cm 翼開長：80cm",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/bonin-flying-fox/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/bonin-flying-fox/index.html",
+  "img": "img/bonin-flying-fox.jpg",
+  "credit": {
+   "artist": "Momotarou2012",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Bonin_flying_fox_Stuffed_specimen.jpg"
+  }
  },
  {
   "id": "harvest-mouse",
@@ -1482,7 +1902,14 @@ window.ANIMALS = [
   "food": "イネ科植物の種子や草の実、昆虫など",
   "size": "頭胴長：54〜79mm 尾長：47〜91mm 体重：6〜14g",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/harvest-mouse/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/harvest-mouse/index.html",
+  "img": "img/harvest-mouse.jpg",
+  "credit": {
+   "artist": "Hecke",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Micromysminutus1.jpg"
+  }
  },
  {
   "id": "ryukyu-flying-fox",
@@ -1524,7 +1951,14 @@ window.ANIMALS = [
   "food": "イネ科の草本",
   "size": "頭胴長：44～54cm 体重：1.8kg～5.4kg",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/cape-hyrax/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/cape-hyrax/index.html",
+  "img": "img/cape-hyrax.jpg",
+  "credit": {
+   "artist": "Prosthetic Head",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hyrax_on_the_Rocks.JPG"
+  }
  },
  {
   "id": "lesser-bushbaby",
@@ -1545,7 +1979,14 @@ window.ANIMALS = [
   "food": "小型の動物、アカシアのゴムや樹脂、果実、蜜",
   "size": "頭胴長：16cm 尾長：23cm 体重：250g",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/lesser-bushbaby/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/lesser-bushbaby/index.html",
+  "img": "img/lesser-bushbaby.jpg",
+  "credit": {
+   "artist": "OpenCage",
+   "license": "CC BY-SA 2.5",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+   "page": "https://commons.wikimedia.org/wiki/File:Galago_senegalensis.jpg"
+  }
  },
  {
   "id": "aardvark",
@@ -1566,7 +2007,14 @@ window.ANIMALS = [
   "food": "アリ、シロアリ",
   "size": "頭胴長：100cm～158cm 体重：40～100kg 肩高：60～65cm 尾長：約70cm 耳長：15～21cm 舌…",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/aardvark/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/aardvark/index.html",
+  "img": "img/aardvark.jpg",
+  "credit": {
+   "artist": "Kelly Abram",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Orycteropus_afer_175359469.jpg"
+  }
  },
  {
   "id": "naked-mole-rat",
@@ -1587,7 +2035,14 @@ window.ANIMALS = [
   "food": "根や地下植物",
   "size": "頭胴長：90〜120mm 体重：30〜60g",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/naked-mole-rat/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/naked-mole-rat/index.html",
+  "img": "img/naked-mole-rat.jpg",
+  "credit": {
+   "artist": "Kein keen",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Webs180130-rat.jpg"
+  }
  },
  {
   "id": "short-beaked-echidna",
@@ -1609,7 +2064,14 @@ window.ANIMALS = [
   "food": "主にアリやシロアリ",
   "size": "頭胴長：40〜55cm 体重：2.5〜8kg",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/short-beaked-echidna/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/short-beaked-echidna/index.html",
+  "img": "img/short-beaked-echidna.jpg",
+  "credit": {
+   "artist": "User:Fir0002",
+   "license": "GFDL 1.2",
+   "licenseUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
+   "page": "https://commons.wikimedia.org/wiki/File:Wild_shortbeak_echidna.jpg"
+  }
  },
  {
   "id": "brush-tailed-rat-kangaroo",
@@ -1630,7 +2092,14 @@ window.ANIMALS = [
   "food": "植物の根、種子、豆類、キノコ、果実など",
   "size": "頭胴長：31〜38cm 尾長：29〜35cm 体重：1.0〜1.6kg",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/brush-tailed-rat-kangaroo/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/brush-tailed-rat-kangaroo/index.html",
+  "img": "img/brush-tailed-rat-kangaroo.jpg",
+  "credit": {
+   "artist": "arthur_chapman",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Bettongia_penicillata_(Woylie)1.jpg"
+  }
  },
  {
   "id": "pallas-cat",
@@ -1652,7 +2121,14 @@ window.ANIMALS = [
   "food": "ナキウサギや小型哺乳類、小鳥、爬虫類、昆虫など",
   "size": "頭胴長：46～65cm 尾長：21～31cm 体重：2～5kg",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/pallas-cat/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/pallas-cat/index.html",
+  "img": "img/pallas-cat.jpg",
+  "credit": {
+   "artist": "Sander van der Wel",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Manoel.jpg"
+  }
  },
  {
   "id": "lesser-slow-loris",
@@ -1673,7 +2149,14 @@ window.ANIMALS = [
   "food": "果実や昆虫、小動物",
   "size": "頭胴長：約20cm 体重：約200g",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/lesser-slow-loris/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/lesser-slow-loris/index.html",
+  "img": "img/lesser-slow-loris.jpg",
+  "credit": {
+   "artist": "David Haring / Duke Lemur Center",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Nycticebus_pygmaeus_004.jpg"
+  }
  },
  {
   "id": "cotton-top-tamarin",
@@ -1716,7 +2199,14 @@ window.ANIMALS = [
   "food": "主に水中や森林の植物",
   "size": "肩高：1ｍ前後 体重：170〜250kg",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/south-american-tapir/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/south-american-tapir/index.html",
+  "img": "img/south-american-tapir.jpg",
+  "credit": {
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:South_American_tapir_(Tapirus_terrestris).JPG"
+  }
  },
  {
   "id": "greater-slow-loris",
@@ -1737,7 +2227,14 @@ window.ANIMALS = [
   "food": "果実や昆虫、小動物",
   "size": "頭胴長：20～40cm 体重：400～600g",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/greater-slow-loris/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/greater-slow-loris/index.html",
+  "img": "img/greater-slow-loris.jpg",
+  "credit": {
+   "artist": "David Haring / Duke Lemur Center",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Nycticebus_coucang_004.jpg"
+  }
  },
  {
   "id": "leschenaults-rousette",
@@ -1758,7 +2255,14 @@ window.ANIMALS = [
   "food": "果実、蜜、花",
   "size": "頭胴長：約9.5～12cm 尾長：1.0～1.8cm 前腕長：7.5～8.6cm 体重：45～106g",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/leschenaults-rousette/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/leschenaults-rousette/index.html",
+  "img": "img/leschenaults-rousette.jpg",
+  "credit": {
+   "artist": "Dibyendu Ash",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Leschenault%27s_rousette_Fulvous_Fruit_Bat_Sikkim_India.jpg"
+  }
  },
  {
   "id": "hippopotamus",
@@ -1780,7 +2284,14 @@ window.ANIMALS = [
   "food": "草",
   "size": "頭胴長：209～505cm 尾長：4～56cm 肩高：150～165cm 体重：1,000～4,500kg",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/hippopotamus/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/hippopotamus/index.html",
+  "img": "img/hippopotamus.jpg",
+  "credit": {
+   "artist": "Muhammad Mahdi Karim",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Portrait_Hippopotamus_in_the_water.jpg"
+  }
  },
  {
   "id": "giraffe",
@@ -1802,7 +2313,14 @@ window.ANIMALS = [
   "food": "木の葉",
   "size": "頭頂高：オス5.3m、メス4.3m 体重：オス1,200kg、メス830kg",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/giraffe/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/giraffe/index.html",
+  "img": "img/giraffe.jpg",
+  "credit": {
+   "artist": "Muhammad Mahdi Karim Facebook The making of this document was supported by ",
+   "license": "GFDL 1.2",
+   "licenseUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
+   "page": "https://commons.wikimedia.org/wiki/File:Giraffe_Mikumi_National_Park.jpg"
+  }
  },
  {
   "id": "eastern-black-rhinoceros",
@@ -1824,7 +2342,14 @@ window.ANIMALS = [
   "food": "木の葉や枝など",
   "size": "頭胴長：3〜3.8m 肩高：1.4～1.7m 体重：800～1,350kg",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/eastern-black-rhinoceros/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/eastern-black-rhinoceros/index.html",
+  "img": "img/eastern-black-rhinoceros.jpg",
+  "credit": {
+   "artist": "Karbohut",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Diceros_bicornis_michaeli_%E2%80%93_Zoo_Leipzig_1.jpg"
+  }
  },
  {
   "id": "pygmy-hippopotamus",
@@ -1845,7 +2370,14 @@ window.ANIMALS = [
   "food": "水生植物、木の葉、草、コケ",
   "size": "頭胴長：1.5～1.7ｍ 肩高：0.7〜1ｍ 体重：160～270kg",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/pygmy-hippopotamus/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/pygmy-hippopotamus/index.html",
+  "img": "img/pygmy-hippopotamus.jpg",
+  "credit": {
+   "artist": "Bardrock",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hexaprotodon_liberiensis_in_Edinburgh_Zoo.JPG"
+  }
  },
  {
   "id": "african-penguin",
@@ -1867,7 +2399,14 @@ window.ANIMALS = [
   "food": "外洋性で群集性の魚、頭足類(イカやタコ)や甲殻類",
   "size": "全長：60～70cm 体重：2～4kg",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/african-penguin/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/african-penguin/index.html",
+  "img": "img/african-penguin.jpg",
+  "credit": {
+   "artist": "Matti Blume",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Wikimania_2018,_Cape_Town_(_1050602),_crop.jpg"
+  }
  },
  {
   "id": "cackling-goose",
@@ -1888,7 +2427,14 @@ window.ANIMALS = [
   "food": "水草、イネの落ち穂、貝など",
   "size": "全長：56～68cm 体重：1.7kg",
   "pause": true,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/cackling-goose/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/cackling-goose/index.html",
+  "img": "img/cackling-goose.jpg",
+  "credit": {
+   "artist": "Paul Danese",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:20260426_cackling_goose_ford_lake_PD07933.jpg"
+  }
  },
  {
   "id": "oriental-white-stork",
@@ -1909,7 +2455,14 @@ window.ANIMALS = [
   "food": "魚類、両生類、小型哺乳類、巻貝、ミミズ、小型鳥類",
   "size": "全長：100～120cm 翼開長：180～200cm 体重：4～5kg",
   "pause": true,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/oriental-white-stork/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/oriental-white-stork/index.html",
+  "img": "img/oriental-white-stork.jpg",
+  "credit": {
+   "artist": "不明",
+   "license": "CC BY 2.1 jp",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.1/jp/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Kounotori_06f4471sv.jpg"
+  }
  },
  {
   "id": "shoebill",
@@ -1931,7 +2484,14 @@ window.ANIMALS = [
   "food": "ハイギョやナマズ等の魚類、両生類",
   "size": "全長：1.0～1.4m（頭長までの高さ1.1～1.4m） 体重：約オス5.6kg、メス5kg 翼開長：2.5m くちばし…",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/shoebill/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/shoebill/index.html",
+  "img": "img/shoebill.jpg",
+  "credit": {
+   "artist": "Bob Owen",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Balaeniceps_rex_-Ueno_Zoo,_Tokyo,_Japan-8a.jpg"
+  }
  },
  {
   "id": "american-flamingo",
@@ -1953,7 +2513,14 @@ window.ANIMALS = [
   "food": "小さな甲殻類や藻類、水生プランクトン、湿地の草や種、土など",
   "size": "全長：120〜145cm 体重：2100〜4100g 翼開長：140〜146cm、メスの方がオスより20％ほど小さい",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/american-flamingo/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/american-flamingo/index.html",
+  "img": "img/american-flamingo.jpg",
+  "credit": {
+   "artist": "JeffreyGammon",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:American_Flamingo_JG.jpg"
+  }
  },
  {
   "id": "crested-porcupine",
@@ -1974,7 +2541,14 @@ window.ANIMALS = [
   "food": "根、球根、果実など",
   "size": "頭胴長：60～90cm 尾長：8～15cm トゲの長さ：10～40cm 体重：15～27kg",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/crested-porcupine/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/crested-porcupine/index.html",
+  "img": "img/crested-porcupine.jpg",
+  "credit": {
+   "artist": "Quartl",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hystrix_cristata_qtl1.jpg"
+  }
  },
  {
   "id": "alpaca",
@@ -1995,7 +2569,14 @@ window.ANIMALS = [
   "food": "草",
   "size": "頭胴長：120～225cm 肩高：94～104cm 体重：55～65kg",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/alpaca/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/alpaca/index.html",
+  "img": "img/alpaca.jpg",
+  "credit": {
+   "artist": "KKPCW",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Alpaca_in_Higashiyama_Zoo_-_1.jpg"
+  }
  },
  {
   "id": "inca-tern",
@@ -2016,7 +2597,14 @@ window.ANIMALS = [
   "food": "小魚やプランクトン",
   "size": "全長：39〜42cm 体重：175～200g",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/inca-tern/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/inca-tern/index.html",
+  "img": "img/inca-tern.jpg",
+  "credit": {
+   "artist": "Cristóbal Alvarado Minic from Cagua, Venezuela",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Larosterna_inca_-Lima,_Peru_-adult-8.jpg"
+  }
  },
  {
   "id": "domestic-horse",
@@ -2037,7 +2625,14 @@ window.ANIMALS = [
   "food": "草",
   "size": "肩高：110～130cm",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/domestic-horse/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/domestic-horse/index.html",
+  "img": "img/domestic-horse.jpg",
+  "credit": {
+   "artist": "Nokota_Horses.jpg: François Marchal derivative work: Dana boomer (talk)",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Nokota_Horses_cropped.jpg"
+  }
  },
  {
   "id": "emu",
@@ -2059,7 +2654,14 @@ window.ANIMALS = [
   "food": "種子、果実、新芽、イネ科植物、昆虫",
   "size": "全長：150～190cm 体重：30～55kg",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/emu/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/emu/index.html",
+  "img": "img/emu.jpg",
+  "credit": {
+   "artist": "JJ Harrison (https://www.jjharrison.com.au/)",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Emu_1_-_Tidbinbilla.jpg"
+  }
  },
  {
   "id": "domestic-rabbit",
@@ -2080,7 +2682,14 @@ window.ANIMALS = [
   "food": "草",
   "size": "頭胴長：30cm～50cm 体重：平均2～4kg、最小0.9kg、最大7.0kg",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/domestic-rabbit/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/domestic-rabbit/index.html",
+  "img": "img/domestic-rabbit.jpg",
+  "credit": {
+   "artist": "Friedrich Haag",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Heimtier_004_2023_08_26.jpg"
+  }
  },
  {
   "id": "striped-skunk",
@@ -2101,7 +2710,14 @@ window.ANIMALS = [
   "food": "雑食性でげっ歯類から昆虫、果実、穀類など",
   "size": "頭胴長：33～45cm 尾長：18～30cm 体重：0.7～2.5kg",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/striped-skunk/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/striped-skunk/index.html",
+  "img": "img/striped-skunk.jpg",
+  "credit": {
+   "artist": "Wallace Keck",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Skunk_about_to_spray.jpg"
+  }
  },
  {
   "id": "domestic-guinea-pig",
@@ -2122,7 +2738,14 @@ window.ANIMALS = [
   "food": "草",
   "size": "頭胴長：30～40cm",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/domestic-guinea-pig/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/domestic-guinea-pig/index.html",
+  "img": "img/domestic-guinea-pig.jpg",
+  "credit": {
+   "artist": "不明",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:George_the_amazing_guinea_pig.jpg"
+  }
  },
  {
   "id": "eurasian-oystercatcher",
@@ -2143,7 +2766,14 @@ window.ANIMALS = [
   "food": "二枚貝、カサガイ類、カニ、ゴカイ、棘皮動物（ヒトデ・ウニ）",
   "size": "全長：40～45cm 体重：450～650g",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/eurasian-oystercatcher/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/eurasian-oystercatcher/index.html",
+  "img": "img/eurasian-oystercatcher.jpg",
+  "credit": {
+   "artist": "Andreas Trepte",
+   "license": "CC BY-SA 2.5",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+   "page": "https://commons.wikimedia.org/wiki/File:Haematopus_ostralegus_He.jpg"
+  }
  },
  {
   "id": "goat",
@@ -2164,6 +2794,13 @@ window.ANIMALS = [
   "food": "草",
   "size": "肩高：40～100cm 体重：オス12.5～125kg 、メス10～100kg",
   "pause": false,
-  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/goat/index.html"
+  "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/goat/index.html",
+  "img": "img/goat.jpg",
+  "credit": {
+   "artist": "Kuebi = Armin Kübelbeck",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hausziege_04.jpg"
+  }
  }
 ];

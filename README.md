@@ -23,3 +23,5 @@ Cloudflare ダッシュボード →「Workers & Pages」→「作成」→ GitH
 - エリアと並び順：`public/data/zones.js`
 
 ※ 動物の種類・展示エリア・分布などのデータは[上野動物園 生き物図鑑](https://www.tokyo-zoo.net/ueno/encyclopedia/index.html)をもとにしています（2026年11月時点）。説明文と豆知識は独自に作成したものです。展示中の動物は変わることがあるので、[公式サイト](https://www.tokyo-zoo.net/zoo/ueno/)で確認してください。
+
+写真のクレジットは [CREDITS.md](CREDITS.md) を参照してください（Wikimedia Commons の自由ライセンス画像）。

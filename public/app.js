@@ -111,7 +111,7 @@
   function itemHTML(a) {
       const z = ZONE[a.zone], d = "";
       return `<li class="animal-item ${isSeen(a.id) ? "seen" : ""}" data-id="${a.id}">
-        <div class="emoji">${a.emoji}</div>
+        <div class="emoji">${a.img ? `<img class="thumb" src="${a.img}" alt="" loading="lazy">` : a.emoji}</div>
         <div class="meta"><div class="name">${esc(a.name)}${a.pause ? ' <span class="pause-mini">休止中</span>' : ""}</div>
           <div class="zone"><span class="area-tag ${z.area}">${z.area}</span>${esc(z.name)}${d}</div></div>
         <button class="icon-btn star ${store.fav[a.id] ? "on" : ""}" data-act="fav" aria-label="見たい">${store.fav[a.id] ? "★" : "☆"}</button>
@@ -142,6 +142,7 @@
     const z = ZONE[a.zone];
     const seenAt = store.seen[a.id] ? new Date(store.seen[a.id]) : null;
     $("#sheetContent").innerHTML = `
+      ${a.img ? `<figure class="d-photo"><img src="${a.img}" alt="${esc(a.name)}"><figcaption>📷 ${esc(a.credit.artist)} / <a href="${a.credit.page}" target="_blank" rel="noopener">${esc(a.credit.license)}</a>（Wikimedia Commons）</figcaption></figure>` : ""}
       <div class="d-head"><div class="d-emoji">${a.emoji}</div>
         <div><h2 class="d-name">${esc(a.name)}</h2><div class="d-en">${esc(a.en)}</div></div></div>
       <div class="d-tags">
@@ -239,7 +240,7 @@
     const { a, t } = ALL_TRIVIA[Math.floor(Math.random() * ALL_TRIVIA.length)];
     const z = ZONE[a.zone];
     const card = $("#gachaCard");
-    card.innerHTML = `<span class="gacha-emoji">${a.emoji}</span><p class="who">${esc(a.name)}</p><p>${esc(t)}</p><p style="font-size:12px;color:var(--sub)">📍 ${z.area}・${esc(z.name)}</p>`;
+    card.innerHTML = `${a.img ? `<img class="gacha-img" src="${a.img}" alt="">` : `<span class="gacha-emoji">${a.emoji}</span>`}<p class="who">${esc(a.name)}</p><p>${esc(t)}</p><p style="font-size:12px;color:var(--sub)">📍 ${z.area}・${esc(z.name)}</p>`;
     card.classList.remove("pop"); void card.offsetWidth; card.classList.add("pop");
     card.onclick = () => openDetail(a.id);
   });
@@ -281,6 +282,11 @@
 
   // ---------- オフライン対応 ----------
   if ("serviceWorker" in navigator && location.protocol === "https:") {
-    navigator.serviceWorker.register("sw.js").catch(() => {});
+    navigator.serviceWorker.register("sw.js").then(() => navigator.serviceWorker.ready).then(() => {
+      const imgs = ANIMALS.filter(a => a.img).map(a => a.img);
+      let i = 0;
+      const next = () => { if (i >= imgs.length) return; fetch(imgs[i++]).catch(() => {}).finally(() => setTimeout(next, 150)); };
+      setTimeout(next, 3000);
+    }).catch(() => {});
   }
 })();

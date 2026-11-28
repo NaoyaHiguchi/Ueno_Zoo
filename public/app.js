@@ -32,10 +32,28 @@
   }
 
   // ---------- タブ ----------
+  // ---------- 再読み込みしても表示を維持 ----------
+  const SKEY = KEY + ".ui";
+  let curView = "area";
+  let restoring = false;
+  function saveUI() {
+    if (restoring) return;
+    const ui = {
+      view: curView, zone: curZone, animal: current,
+      filter, scroll: {}
+    };
+    $$(".view").forEach(v => { ui.scroll[v.id] = v.scrollTop; });
+    try { sessionStorage.setItem(SKEY, JSON.stringify(ui)); localStorage.setItem(SKEY, JSON.stringify(ui)); } catch (e) {}
+  }
+  let saveTimer;
+  const saveSoon = () => { clearTimeout(saveTimer); saveTimer = setTimeout(saveUI, 200); };
+
   function showView(name) {
+    curView = name;
     $$(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + name));
     $$(".tab").forEach(t => t.classList.toggle("active", t.dataset.view === name));
     if (name === "record") renderRecord();
+    saveSoon();
   }
   $$(".tab").forEach(t => t.addEventListener("click", () => {
     // 「マップ」タブを押したら、エリアの中にいても園内マップのページに戻る
@@ -115,10 +133,11 @@
     $("#zoneAnimals").innerHTML = list.map(itemHTML).join("");
   }
   function openZone(id) {
+    setTimeout(saveSoon, 0);
     curZone = id; renderZone();
     $("#zonePane").hidden = true; $("#zoneDetail").hidden = false; $("#view-area").scrollTop = 0;
   }
-  function closeZone() { curZone = null; $("#zoneDetail").hidden = true; $("#zonePane").hidden = false; }
+  function closeZone() { curZone = null; $("#zoneDetail").hidden = true; $("#zonePane").hidden = false; saveSoon(); }
   $$("#areaSeg button").forEach(b => b.addEventListener("click", () => {
     curArea = b.dataset.area; try { localStorage.setItem(KEY + ".area", curArea); } catch (e) {}
     closeZone(); renderArea();
@@ -192,6 +211,7 @@
   // ---------- 詳細シート ----------
   let current = null;
   function openDetail(id) {
+    setTimeout(saveSoon, 0);
     current = id; renderDetail();
     $("#sheet").hidden = false;
   }
@@ -231,7 +251,7 @@
     $("#dMap").onclick = () => { closeDetail(); curArea = z.area; showView("area"); renderArea(); openZone(z.id); };
     $("#dMemo").oninput = e => { const v = e.target.value; if (v) store.memo[a.id] = v; else delete store.memo[a.id]; save(); };
   }
-  function closeDetail() { $("#sheet").hidden = true; current = null; }
+  function closeDetail() { $("#sheet").hidden = true; current = null; saveSoon(); }
   $$("#sheet [data-close]").forEach(el => el.addEventListener("click", closeDetail));
 
   // ---------- 記録・バッジ ----------
@@ -337,6 +357,35 @@
     if ($("#view-record").classList.contains("active")) renderRecord();
   }
   refreshAll(); nextQuiz();
+
+  // 前回の表示を復元
+  (() => {
+    let ui = null;
+    try { ui = JSON.parse(sessionStorage.getItem(SKEY) || localStorage.getItem(SKEY) || "null"); } catch (e) {}
+    if (!ui) return;
+    restoring = true;
+    try {
+      if (ui.filter) {
+        Object.assign(filter, ui.filter);
+        $("#search").value = filter.q || "";
+        [["#areaChips", "area"], ["#stateChips", "state"], ["#catChips", "cat"]].forEach(([sel, k]) =>
+          $$(sel + " .chip").forEach(c => c.classList.toggle("active", (c.dataset[k] || "") === (filter[k] || ""))));
+        renderList();
+      }
+      if (ui.zone && ZONE[ui.zone]) { curArea = ZONE[ui.zone].area; renderArea(); openZone(ui.zone); }
+      if (ui.view) showView(ui.view);
+      requestAnimationFrame(() => {
+        Object.entries(ui.scroll || {}).forEach(([id, y]) => { const el = document.getElementById(id); if (el) el.scrollTop = y; });
+        if (ui.animal && BY_ID[ui.animal]) openDetail(ui.animal);
+        restoring = false;
+      });
+    } catch (e) { restoring = false; }
+  })();
+  $$(".view").forEach(v => v.addEventListener("scroll", saveSoon, { passive: true }));
+  $("#search").addEventListener("input", saveSoon);
+  $$(".chip-row .chip").forEach(c => c.addEventListener("click", saveSoon));
+  window.addEventListener("pagehide", saveUI);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) saveUI(); });
 
   // ---------- オフライン対応 ----------
   if ("serviceWorker" in navigator && location.protocol === "https:") {
